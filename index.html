@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>AI SOLUTION SANKARAKHOL — Mission Odisha Police Mock Test 2</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --header-bg: #0f172a;
+    --header-text: #f8fafc;
+    --accent: #f59e0b;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --purple: #7e22ce;
+    --purple-bg: #f3e8ff;
+    --exp-bg: #fffbeb;
+    --exp-border: #f59e0b;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    --font-scale: 1;
+  }
+  [data-theme="sepia"] {
+    --bg: #f4ecd8;
+    --surface: #fbf5e6;
+    --surface-alt: #f0e6ce;
+    --text: #2c2216;
+    --text-muted: #5c4b37;
+    --border: #d5c5a3;
+    --primary: #9a3412;
+    --primary-hover: #7c2d12;
+    --header-bg: #3b2a1a;
+    --header-text: #fbf5e6;
+    --exp-bg: #f3e5c3;
+    --exp-border: #b45309;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #1e293b;
+    --surface-alt: #0f172a;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --header-bg: #020617;
+    --header-text: #f8fafc;
+    --success: #4ade80;
+    --success-bg: rgba(22, 101, 52, 0.35);
+    --danger: #f87171;
+    --danger-bg: rgba(153, 27, 27, 0.35);
+    --purple: #c084fc;
+    --purple-bg: rgba(107, 33, 168, 0.35);
+    --exp-bg: #172033;
+    --exp-border: #f59e0b;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Oriya", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.55;
+    min-height: 100vh;
+    padding-bottom: 84px;
+  }
+  .hidden { display: none !important; }
+
+  /* LOGIN GATE */
+  #loginScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  }
+  .login-card {
+    background: #ffffff;
+    color: #0f172a;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    border-top: 6px solid #f59e0b;
+  }
+  .brand-pill {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .login-card h1 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+  .login-card p.sub {
+    font-size: 0.88rem;
+    color: #475569;
+    margin-bottom: 18px;
+  }
+  .exam-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .exam-meta-grid div span { display: block; font-size: 0.72rem; color: #64748b; }
+  .exam-meta-grid div strong { font-size: 0.92rem; color: #0f172a; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #1e293b;
+  }
+  .form-group input {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus { border-color: #1d4ed8; }
+  .login-err {
+    color: #b91c1c;
+    background: #fee2e2;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .btn-start {
+    width: 100%;
+    padding: 13px;
+    background: #1d4ed8;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
+  }
+  .btn-start:hover { background: #1e40af; }
+
+  /* STICKY HEADER */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 10px 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand-title { font-size: 0.96rem; font-weight: 800; line-height: 1.25; }
+  .brand-sub { font-size: 0.74rem; color: #fbbf24; font-weight: 600; }
+  .controls-panel {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ctrl-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill-btn {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill-btn.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+  .pill-btn.submit-btn { background: #16a34a; border-color: #16a34a; }
+  .timer-box {
+    background: #1e293b;
+    border: 1px solid #475569;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-family: monospace;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #38bdf8;
+  }
+  select.sec-select {
+    background: #1e293b;
+    color: #fff;
+    border: 1px solid #475569;
+    padding: 5px 8px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    max-width: 240px;
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 1120px;
+    margin: 16px auto;
+    padding: 0 12px;
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 16px;
+  }
+  @media (max-width: 860px) {
+    .container { grid-template-columns: 1fr; }
+    .desktop-sidebar { display: none; }
+  }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-num-badge {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+  }
+  .q-sec-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .marks-tag { font-size: 0.78rem; font-weight: 700; color: var(--success); }
+
+  /* REFERENCE BOX (DI TABLE / PASSAGE / FIGURE STRIP) */
+  .ref-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 0.92rem;
+    overflow-x: auto;
+  }
+  .ref-box h4 {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  table.di-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin-top: 6px;
+  }
+  table.di-table th, table.di-table td {
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    text-align: center;
+  }
+  table.di-table th { background: var(--primary); color: #fff; }
+
+  .q-text-en { font-weight: 700; font-size: 1.03rem; margin-bottom: 6px; }
+  .q-text-or { font-weight: 600; font-size: 0.96rem; color: var(--text-muted); margin-bottom: 14px; }
+
+  /* SVG FIGURE SERIES STRIP */
+  .fig-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0 16px;
+    padding: 10px;
+    background: var(--surface-alt);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    justify-content: center;
+  }
+  .fig-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1.5px solid #94a3b8;
+    border-radius: 8px;
+    padding: 6px;
+    min-width: 84px;
+  }
+  .fig-box span {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #475569;
+    margin-top: 4px;
+  }
+  .fig-arrow { font-weight: 900; color: var(--primary); font-size: 1.1rem; }
+
+  /* OPTIONS */
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.96rem;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-alt); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: rgba(29, 78, 216, 0.1);
+    font-weight: 700;
+  }
+  .opt-btn.correct {
+    border-color: var(--success) !important;
+    background: var(--success-bg) !important;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger) !important;
+    background: var(--danger-bg) !important;
+  }
+  .opt-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-weight: 800;
+    font-size: 0.84rem;
+    flex-shrink: 0;
+  }
+  .opt-btn.selected .opt-key { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .opt-svg-wrap {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 4px;
+    display: inline-flex;
+  }
+
+  /* EXPLANATION BOX */
+  .exp-wrapper { margin-top: 16px; }
+  .exp-box {
+    margin-top: 8px;
+    background: var(--exp-bg);
+    border: 1px solid var(--exp-border);
+    border-left: 5px solid var(--exp-border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-size: 0.9rem;
+  }
+  .exp-box h5 { color: #b45309; font-size: 0.82rem; text-transform: uppercase; margin-bottom: 4px; }
+  [data-theme="dark"] .exp-box h5 { color: #fbbf24; }
+  .exp-box ul { margin: 6px 0 6px 18px; }
+  .exp-box li { margin-bottom: 4px; }
+
+  /* SIDEBAR PALETTE */
+  .palette-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 88px;
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 0.74rem;
+    margin-bottom: 12px;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid var(--border); }
+  .pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-num {
+    padding: 7px 0;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-align: center;
+  }
+  .pal-num.current { outline: 2.5px solid var(--primary); }
+  .pal-num.visited { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+  .pal-num.answered { background: #16a34a; color: #fff; border-color: #15803d; }
+  .pal-num.marked { background: #7e22ce; color: #fff; border-color: #6b21a8; }
+  .pal-num.ans-marked { background: #7e22ce; color: #fde047; border-color: #16a34a; border-width: 2px; }
+
+  /* BOTTOM FIXED DOCK (Save & Next pinned right corner) */
+  .bottom-dock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    background: var(--surface);
+    border-top: 1.5px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 -4px 14px rgba(0,0,0,0.08);
+  }
+  .nav-btn {
+    padding: 9px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .nav-btn.review { background: var(--purple-bg); color: var(--purple); border-color: var(--purple); }
+  .nav-btn.next {
+    margin-left: auto;
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    padding: 10px 18px;
+    font-size: 0.9rem;
+  }
+  .nav-btn.next:hover { background: var(--primary-hover); }
+
+  /* INLINE TOAST BANNER (No alert() calls) */
+  .toast-msg {
+    position: fixed;
+    top: 74px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 80;
+    background: #991b1b;
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    border: 1px solid #fca5a5;
+    max-width: 92vw;
+    text-align: center;
+  }
+
+  /* MODAL & DRAWER */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-box {
+    background: var(--surface);
+    color: var(--text);
+    width: 100%;
+    max-width: 440px;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+  }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  /* SCORECARD */
+  #scorecardScreen {
+    max-width: 980px;
+    margin: 20px auto;
+    padding: 0 14px 40px;
+  }
+  .score-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 6px solid #16a34a;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .kpi-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .kpi-card span { font-size: 0.76rem; color: var(--text-muted); display: block; }
+  .kpi-card strong { font-size: 1.25rem; color: var(--primary); }
+  .rev-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  @media print {
+    header.topbar, .bottom-dock, .no-print, .toast-msg { display: none !important; }
+    body { padding-bottom: 0; background: #fff; color: #000; }
+    .rev-card { break-inside: avoid; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastBanner" class="toast-msg hidden"></div>
+
+<!-- ==================== 1. MANDATORY STUDENT LOGIN GATE ==================== -->
+<section id="loginScreen">
+  <div class="login-card">
+    <div class="brand-pill">AI SOLUTION SANKARAKHOL</div>
+    <h1>Mission Odisha Police — Mock Test 2</h1>
+    <p class="sub">Odisha Police Constable / Combined Uniformed Services CBT Portal</p>
+    <div class="exam-meta-grid">
+      <div><span>Questions</span><strong>100 MCQs</strong></div>
+      <div><span>Max Marks</span><strong>100 (+1/-0.25)</strong></div>
+      <div><span>Duration</span><strong>120 Mins</strong></div>
+    </div>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="stuName">Candidate Full Name (Required) *</label>
+        <input type="text" id="stuName" placeholder="Enter your full name" required autocomplete="name" />
+      </div>
+      <div class="form-group">
+        <label for="stuMobile">10-Digit Mobile Number (Required) *</label>
+        <input type="tel" id="stuMobile" placeholder="e.g., 9861XXXXXX" maxlength="10" required autocomplete="tel" />
+      </div>
+      <div id="loginError" class="login-err hidden"></div>
+      <button type="submit" class="btn-start">Verify &amp; Start Mock Test 2 &raquo;</button>
+    </form>
+  </div>
+</section>
+
+<!-- ==================== 2. MAIN CBT EXAM INTERFACE ==================== -->
+<div id="examApp" class="hidden">
+  <header class="topbar">
+    <div class="top-row">
+      <div>
+        <div class="brand-title">AI SOLUTION SANKARAKHOL • Mission Odisha Police Mock Test 2</div>
+        <div class="brand-sub" id="candidateHeaderInfo">Candidate: —</div>
+      </div>
+      <div class="ctrl-group">
+        <span class="timer-box" id="timerDisplay">02:00:00</span>
+        <button type="button" class="pill-btn" id="togglePanelBtn">▲ Hide Panel</button>
+        <button type="button" class="pill-btn submit-btn" id="openSubmitBtn">Submit Test</button>
+      </div>
+    </div>
+
+    <div class="controls-panel" id="controlsPanel">
+      <div class="ctrl-group">
+        <button type="button" class="pill-btn active" id="modeExamBtn">Exam Mode</button>
+        <button type="button" class="pill-btn" id="modePracticeBtn">Practice Mode</button>
+        <button type="button" class="pill-btn" id="themeBtn">Theme: Light</button>
+        <button type="button" class="pill-btn" id="fontBtn">A+</button>
+        <button type="button" class="pill-btn" id="mobilePalBtn">☰ Palette</button>
+      </div>
+      <div class="ctrl-group">
+        <select id="sectionFilter" class="sec-select">
+          <option value="ALL">All Sections (100 Qs | 100 Marks)</option>
+          <option value="A">Sec A: Arithmetic &amp; DI (Q1–Q20)</option>
+          <option value="B">Sec B: General Knowledge (Q21–Q40)</option>
+          <option value="C">Sec C: General English (Q41–Q60)</option>
+          <option value="D">Sec D: Odia Language (Q61–Q80)</option>
+          <option value="E">Sec E: Logical Reasoning (Q81–Q90)</option>
+          <option value="F">Sec F: Computer Literacy (Q91–Q100)</option>
+        </select>
+        <label style="font-size:0.76rem;display:flex;align-items:center;gap:4px;cursor:pointer;">
+          <input type="checkbox" id="autoNextChk" /> Auto-Next (360ms)
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="q-card" id="questionArea">
+      <div class="q-meta-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="q-num-badge" id="qNumLabel">Question 1 of 100</span>
+          <span class="q-sec-tag" id="qSecLabel">Section A: Arithmetic &amp; DI</span>
+        </div>
+        <span class="marks-tag">+1.00 / -0.25</span>
+      </div>
+
+      <div id="refContainer"></div>
+      <div class="q-text-en" id="qTextEn"></div>
+      <div class="q-text-or" id="qTextOr"></div>
+      <div id="figStripContainer"></div>
+      <div class="options-list" id="optionsContainer"></div>
+
+      <div class="exp-wrapper hidden" id="practiceExpWrap">
+        <button type="button" class="nav-btn" id="toggleExpBtn" style="font-size:0.78rem;padding:5px 10px;">Hide Explanation</button>
+        <div class="exp-box" id="practiceExpBox"></div>
+      </div>
+    </section>
+
+    <aside class="desktop-sidebar">
+      <div class="palette-card">
+        <h4 style="font-size:0.88rem;margin-bottom:8px;">Question Palette</h4>
+        <div class="legend-grid">
+          <div class="leg-item"><span class="leg-dot" style="background:#16a34a;"></span> Answered</div>
+          <div class="leg-item"><span class="leg-dot" style="background:#fee2e2;"></span> Not Answered</div>
+          <div class="leg-item"><span class="leg-dot" style="background:#7e22ce;"></span> Marked</div>
+          <div class="leg-item"><span class="leg-dot" style="background:var(--surface-alt);"></span> Not Visited</div>
+        </div>
+        <div class="pal-grid" id="desktopPaletteGrid"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="bottom-dock">
+    <button type="button" class="nav-btn" id="prevBtn">&laquo; Prev</button>
+    <button type="button" class="nav-btn review" id="markNextBtn">Review &amp; Next</button>
+    <button type="button" class="nav-btn" id="clearBtn">Clear</button>
+    <button type="button" class="nav-btn next" id="saveNextBtn">Save &amp; Next &raquo;</button>
+  </div>
+</div>
+
+<!-- MOBILE PALETTE DRAWER -->
+<div class="overlay hidden" id="mobilePalModal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h4>Question Palette</h4>
+      <button type="button" class="nav-btn" id="closeMobilePalBtn">✕ Close</button>
+    </div>
+    <div class="pal-grid" id="mobilePaletteGrid"></div>
+  </div>
+</div>
+
+<!-- SUBMIT CONFIRM MODAL -->
+<div class="overlay hidden" id="submitModal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:6px;">Submit Mock Test 2?</h3>
+    <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;" id="submitCandidateLine"></p>
+    <div class="stat-row"><span>Total Active Questions</span><strong id="sumTotal">100</strong></div>
+    <div class="stat-row"><span>Answered</span><strong style="color:var(--success);" id="sumAns">0</strong></div>
+    <div class="stat-row"><span>Not Answered</span><strong style="color:var(--danger);" id="sumUnans">0</strong></div>
+    <div class="stat-row"><span>Marked for Review</span><strong style="color:var(--purple);" id="sumMarked">0</strong></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button type="button" class="nav-btn" id="cancelSubmitBtn">Resume Test</button>
+      <button type="button" class="nav-btn next" style="margin-left:0;background:#16a34a;border-color:#16a34a;" id="confirmSubmitBtn">Submit &amp; View Result</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 3. SCORECARD & REVIEW SCREEN ==================== -->
+<section id="scorecardScreen" class="hidden">
+  <div class="score-hero">
+    <div class="brand-pill">AI SOLUTION SANKARAKHOL • MISSION ODISHA POLICE</div>
+    <h2 style="margin-bottom:4px;">Mock Test 2 — Official Scorecard &amp; Analytics</h2>
+    <p style="font-size:0.9rem;color:var(--text-muted);" id="resultCandidateMeta"></p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><span>Net Score</span><strong id="kpiScore">0.00 / 100</strong></div>
+      <div class="kpi-card"><span>Accuracy</span><strong id="kpiAcc">0%</strong></div>
+      <div class="kpi-card"><span>Correct (+1)</span><strong style="color:var(--success);" id="kpiCorrect">0</strong></div>
+      <div class="kpi-card"><span>Wrong (-0.25)</span><strong style="color:var(--danger);" id="kpiWrong">0</strong></div>
+      <div class="kpi-card"><span>Unattempted</span><strong id="kpiSkip">0</strong></div>
+      <div class="kpi-card"><span>Time Taken</span><strong id="kpiTime">00:00:00</strong></div>
+    </div>
+
+    <div style="overflow-x:auto;margin:14px 0;">
+      <table class="di-table" id="secBreakdownTable">
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Qs</th>
+            <th>Correct</th>
+            <th>Wrong</th>
+            <th>Skipped</th>
+            <th>Net Marks</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+      <button type="button" class="nav-btn next" style="margin-left:0;background:#d97706;border-color:#d97706;" id="reattemptWrongBtn">Reattempt Wrong / Unattempted Only</button>
+      <button type="button" class="nav-btn" onclick="window.print()">🖨️ Print / Save PDF Report</button>
+      <button type="button" class="nav-btn" id="fullResetBtn">Full Reset (All 100 Qs)</button>
+    </div>
+  </div>
+
+  <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+    <button type="button" class="nav-btn rev-filter active" data-f="ALL">All Questions</button>
+    <button type="button" class="nav-btn rev-filter" data-f="WRONG">Wrong Only</button>
+    <button type="button" class="nav-btn rev-filter" data-f="SKIP">Unattempted</button>
+    <button type="button" class="nav-btn rev-filter" data-f="CORRECT">Correct Only</button>
+  </div>
+  <div id="reviewList"></div>
+</section>
+
+<script>
+/* ==================== INLINE NOTIFICATION HELPER ==================== */
+let toastTimeout = null;
+function showNotice(msg, isSuccess = false) {
+  const box = document.getElementById("toastBanner");
+  box.textContent = msg;
+  box.style.background = isSuccess ? "#15803d" : "#991b1b";
+  box.style.borderColor = isSuccess ? "#86efac" : "#fca5a5";
+  box.classList.remove("hidden");
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => box.classList.add("hidden"), 3200);
+}
+
+/* ==================== AUTHENTIC VECTOR SVG GENERATOR FOR FIGURE SERIES ==================== */
+function makeFrameSVG(inner) {
+  return `<svg width="78" height="78" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="92" height="92" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+    ${inner}
+  </svg>`;
+}
+
+// Q88: Clockwise Corner-Hopping + Rotating Arrow + Diagonal Line
+function svgQ88(step) {
+  const configs = [
+    { cx: 28, cy: 28, rot: 0,   diag: `<line x1="50" y1="50" x2="88" y2="88" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 3"/>` },
+    { cx: 72, cy: 28, rot: 90,  diag: `<line x1="50" y1="50" x2="12" y2="88" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 3"/>` },
+    { cx: 72, cy: 72, rot: 180, diag: `<line x1="50" y1="50" x2="12" y2="12" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 3"/>` },
+    { cx: 28, cy: 72, rot: 270, diag: `<line x1="50" y1="50" x2="88" y2="12" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 3"/>` },
+    { cx: 28, cy: 28, rot: 180, diag: `<line x1="50" y1="50" x2="88" y2="88" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 3"/>` },
+    { cx: 72, cy: 28, rot: 0,   diag: `<line x1="50" y1="50" x2="12" y2="88" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 3"/>` },
+    { cx: 72, cy: 72, rot: 90,  diag: `<line x1="50" y1="50" x2="12" y2="12" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 3"/>` }
+  ];
+  const c = configs[step];
+  return makeFrameSVG(`
+    <circle cx="50" cy="50" r="4" fill="#1d4ed8"/>
+    ${c.diag}
+    <g transform="translate(${c.cx},${c.cy}) rotate(${c.rot})">
+      <line x1="0" y1="13" x2="0" y2="-11" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="0,-16 -7,-5 7,-5" fill="#dc2626"/>
+      <circle cx="0" cy="13" r="3" fill="#0f172a"/>
+    </g>
+  `);
+}
+
+// Q89: Polygon Sides (+1: 3,4,5,6 -> 7) + Alternating Shading (White, Dark, White, Dark -> White) + Inner Dot
+function svgQ89(sides, shaded, hasDot = true) {
+  const cx = 50, cy = 52, r = 32;
+  let pts = [];
+  for (let i = 0; i < sides; i++) {
+    const ang = -Math.PI / 2 + (2 * Math.PI * i) / sides;
+    pts.push(`${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`);
+  }
+  const fill = shaded ? "#1e293b" : "#ffffff";
+  const dotFill = shaded ? "#fbbf24" : "#1d4ed8";
+  return makeFrameSVG(`
+    <polygon points="${pts.join(" ")}" fill="${fill}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+    ${hasDot ? `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${dotFill}"/>` : ""}
+  `);
+}
+
+// Q90: 2x2 Quadrant Grid with Clockwise Cell Shift & Alternating Dot / Cross Count (1, 2, 3, 4 -> 5)
+function svgQ90(quad, type, count) {
+  const centers = [
+    { x: 27, y: 27 },
+    { x: 73, y: 27 },
+    { x: 73, y: 73 },
+    { x: 27, y: 73 }
+  ];
+  const base = centers[quad];
+  const offsets = {
+    1: [[0,0]],
+    2: [[-8,0],[8,0]],
+    3: [[-9,-7],[9,-7],[0,8]],
+    4: [[-8,-8],[8,-8],[-8,8],[8,8]],
+    5: [[-10,-10],[10,-10],[0,0],[-10,10],[10,10]]
+  };
+  let marks = "";
+  (offsets[count] || offsets[5]).forEach(([dx, dy]) => {
+    const x = base.x + dx, y = base.y + dy;
+    if (type === "dot") {
+      marks += `<circle cx="${x}" cy="${y}" r="3.6" fill="#1d4ed8"/>`;
+    } else {
+      marks += `<path d="M${x-3.5},${y-3.5} L${x+3.5},${y+3.5} M${x+3.5},${y-3.5} L${x-3.5},${y+3.5}" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>`;
+    }
+  });
+  return makeFrameSVG(`
+    <line x1="50" y1="4" x2="50" y2="96" stroke="#64748b" stroke-width="2"/>
+    <line x1="4" y1="50" x2="96" y2="50" stroke="#64748b" stroke-width="2"/>
+    ${marks}
+  `);
+}
+
+const DI_TABLE_HTML = `
+  <h4>Directions (Q.16 – Q.20): Candidates Appeared in Police Recruitment from 5 Districts</h4>
+  <table class="di-table">
+    <thead><tr><th>District (ଜିଲ୍ଲା)</th><th>Male Candidates (ପୁରୁଷ)</th><th>Female Candidates (ମହିଳା)</th></tr></thead>
+    <tbody>
+      <tr><td>Cuttack (କଟକ)</td><td>600</td><td>400</td></tr>
+      <tr><td>Khordha (ଖୋର୍ଦ୍ଧା)</td><td>800</td><td>500</td></tr>
+      <tr><td>Ganjam (ଗଞ୍ଜାମ)</td><td>900</td><td>600</td></tr>
+      <tr><td>Sambalpur (ସମ୍ବଲପୁର)</td><td>500</td><td>300</td></tr>
+      <tr><td>Balasore (ବାଲେଶ୍ବର)</td><td>700</td><td>200</td></tr>
+    </tbody>
+  </table>`;
+
+const ENG_PASSAGE_HTML = `
+  <h4>Read the Passage Carefully (Q.41 – Q.45)</h4>
+  <p>Discipline is the foundation of an efficient police force. Without strict adherence to rules and self-control, maintaining public order becomes impossible. A disciplined officer remains calm under pressure, follows lawful commands without hesitation, and treats every citizen with fairness and respect. Moreover, physical fitness goes hand in hand with mental discipline. Regular exercise and alertness prepare personnel to respond swiftly during emergencies such as natural disasters or law-and-order challenges. Ultimately, public trust in the police grows when officers demonstrate integrity, punctuality, and dedication to duty every single day.</p>`;
+
+const ODIA_PASSAGE_HTML = `
+  <h4>ନିମ୍ନଲିଖିତ ଅନୁଚ୍ଛେଦଟିକୁ ପାଠ କରି ପ୍ରଶ୍ନଗୁଡ଼ିକର ଉତ୍ତର ଦିଅନ୍ତୁ (ପ୍ରଶ୍ନ 61 – 65)</h4>
+  <p>ଉତ୍କଳମଣି ଗୋପବନ୍ଧୁ ଦାସ ଓଡ଼ିଶାର ଜଣେ ମହାନ୍ ଜନନାୟକ, ସମାଜସେବୀ ଓ ସତ୍ୟବାଦୀ ବନବିଦ୍ୟାଳୟର ପ୍ରତିଷ୍ଠାତା ଥିଲେ । ସେ ପୁରୀ ଜିଲ୍ଲାର ସୁଆଣ୍ଡୋ ଗ୍ରାମରେ ଜନ୍ମଗ୍ରହଣ କରିଥିଲେ । ବନ୍ୟା ଓ ଦୁର୍ଭିକ୍ଷ ସମୟରେ ପୀଡ଼ିତ ଲୋକଙ୍କ ସେବା କରିବା ପାଇଁ ସେ ନିଜର ସମସ୍ତ ସୁଖସୁବିଧା ତ୍ୟାଗ କରିଥିଲେ । ଓଡ଼ିଆ ଭାଷା ଓ ସାହିତ୍ୟର ପ୍ରସାର ପାଇଁ ସେ 'ସମାଜ' ସମ୍ବାଦପତ୍ର ପ୍ରତିଷ୍ଠା କରିଥିଲେ । ତାଙ୍କର ନିଃସ୍ୱାର୍ଥପର ଦେଶସେବା ଓ ତ୍ୟାଗ ପାଇଁ ଲୋକମାନେ ତାଙ୍କୁ 'ଉତ୍କଳମଣି' ଉପାଧିରେ ଭୂଷିତ କରିଥିଲେ ।</p>`;
+
+/* ==================== 100 QUESTIONS DATABASE ==================== */
+const QUESTIONS = [
+  // SECTION A: ARITHMETIC & DI (1 - 20)
+  { id:1, sec:"A", secName:"Section A: Arithmetic & DI", en:"A shopkeeper buys an article for ₹800 and sells it for ₹920. What is his profit percentage?", or:"ଜଣେ ଦୋକାନୀ ଏକ ଜିନିଷ ₹800 ରେ କିଣି ₹920 ରେ ବିକ୍ରି କଲେ | ତାଙ୍କର ଲାଭ ପ୍ରତିଶତ କେତେ?", opts:["12%","15%","18%","20%"], ans:1, rule:"Profit % = (Profit / CP) × 100", bullets:["Cost Price (CP) = ₹800; Selling Price (SP) = ₹920.","Profit = ₹920 − ₹800 = ₹120.","Profit % = (120 / 800) × 100 = 15%."], src:"Arithmetic • Profit & Loss" },
+  { id:2, sec:"A", secName:"Section A: Arithmetic & DI", en:"By selling a watch for ₹1,440, a man loses 10%. At what price should he sell it to gain 15%?", or:"ଏକ ଘଣ୍ଟାକୁ ₹1,440 ରେ ବିକ୍ରି କରି ଜଣେ ବ୍ୟକ୍ତି 10% କ୍ଷତି ସହିଲେ | 15% ଲାଭ ପାଇବା ପାଇଁ ସେ ଏହାକୁ କେତେ ଟଙ୍କାରେ ବିକ୍ରି କରିବା ଉଚିତ୍?", opts:["₹1,680","₹1,760","₹1,840","₹1,920"], ans:2, rule:"Direct Ratio Scaling: 90% of CP = ₹1,440", bullets:["10% loss means SP = 90% of CP = ₹1,440 ⇒ 1% = ₹16.","For 15% profit, New SP = 115% of CP = 115 × 16 = ₹1,840."], src:"Arithmetic • Profit & Loss" },
+  { id:3, sec:"A", secName:"Section A: Arithmetic & DI", en:"Simplify: 24 + [18 ÷ {9 − (12 − 9)}]", or:"ସରଳ କର: 24 + [18 ÷ {9 − (12 − 9)}]", opts:["26","27","28","30"], ans:1, rule:"VBODMAS Bracket Order: ( ) → { } → [ ]", bullets:["Innermost bracket: (12 − 9) = 3.","Curly bracket: {9 − 3} = 6.","Square bracket: [18 ÷ 6] = 3 ⇒ 24 + 3 = 27."], src:"Arithmetic • Simplification" },
+  { id:4, sec:"A", secName:"Section A: Arithmetic & DI", en:"If the price of sugar increases by 25%, by what percentage must a family reduce its consumption so that expenditure remains unchanged?", or:"ଯଦି ଚିନିର ମୂଲ୍ୟ 25% ବୃଦ୍ଧି ହୁଏ, ତେବେ ଖର୍ଚ୍ଚ ସମାନ ରଖିବା ପାଇଁ ଏକ ପରିବାରକୁ ଚିନି ବ୍ୟବହାର କେତେ ପ୍ରତିଶତ କମାଇବାକୁ ପଡିବ?", opts:["15%","20%","25%","30%"], ans:1, rule:"Fraction Method: +25% (+1/4) price increase ⇒ −1/5 (20%) consumption cut", bullets:["25% = 1/4 increase (Price goes 4 → 5).","To keep expenditure constant, consumption goes 5 → 4 (drop of 1 on 5).","1/5 × 100 = 20%."], src:"Arithmetic • Percentage" },
+  { id:5, sec:"A", secName:"Section A: Arithmetic & DI", en:"In an examination, a student needs 36% marks to pass. He gets 145 marks and fails by 35 marks. Find the maximum marks.", or:"ଏକ ପରୀକ୍ଷାରେ ପାସ୍‌ କରିବା ପାଇଁ ଜଣେ ଛାତ୍ରଙ୍କୁ 36% ନମ୍ବର ଦରକାର | ସେ 145 ନମ୍ବର ରଖି 35 ନମ୍ବର ପାଇଁ ଫେଲ୍ ହେଲେ | ମୋଟ ନମ୍ବର କେତେ?", opts:["400","450","500","600"], ans:2, rule:"Pass Marks = Scored Marks + Failing Margin", bullets:["Pass Marks = 145 + 35 = 180.","36% of Maximum Marks = 180 ⇒ 1% = 5.","100% (Maximum Marks) = 500."], src:"Arithmetic • Percentage" },
+  { id:6, sec:"A", secName:"Section A: Arithmetic & DI", en:"The circumference of a circular ground is 88 meters. What is the area of the ground? (Take π = 22/7)", or:"ଏକ ବୃତ୍ତାକାର ପଡ଼ିଆର ପରିଧି 88 ମିଟର ଅଟେ | ପଡ଼ିଆର କ୍ଷେତ୍ରଫଳ କେତେ? (π = 22/7 ନିଅ)", opts:["484 sq. m","528 sq. m","616 sq. m","704 sq. m"], ans:2, rule:"Circumference = 2πr; Area = πr²", bullets:["2 × (22/7) × r = 88 ⇒ r = 14 m.","Area = (22/7) × 14 × 14 = 44 × 14 = 616 sq. m."], src:"Mensuration • 2D Circle" },
+  { id:7, sec:"A", secName:"Section A: Arithmetic & DI", en:"Find the volume of a right circular cylinder whose base radius is 7 cm and height is 10 cm. (Take π = 22/7)", or:"7 ସେ.ମି. ବ୍ୟାସାର୍ଦ୍ଧ ଏବଂ 10 ସେ.ମି. ଉଚ୍ଚତା ବିଶିଷ୍ଟ ଏକ ସିଲିଣ୍ଡରର ଆୟତନ (Volume) କେତେ ହେବ? (π = 22/7 ନିଅ)", opts:["440 cm³","770 cm³","1,440 cm³","1,540 cm³"], ans:3, rule:"Volume of Cylinder = πr²h", bullets:["Volume = (22/7) × 7 × 7 × 10.","= 154 × 10 = 1,540 cm³."], src:"Mensuration • 3D Cylinder" },
+  { id:8, sec:"A", secName:"Section A: Arithmetic & DI", en:"The average age of 15 students in a class is 14 years. When the teacher's age is included, the average increases by 1 year. What is the teacher's age?", or:"ଏକ ଶ୍ରେଣୀର 15 ଜଣ ଛାତ୍ରଙ୍କ ହାରାହାରି ବୟସ 14 ବର୍ଷ | ଶିକ୍ଷକଙ୍କ ବୟସ ମିଶାଇଲେ ହାରାହାରି ବୟସ 1 ବର୍ଷ ବଢ଼ିଯାଏ | ଶିକ୍ଷକଙ୍କ ବୟସ କେତେ?", opts:["28 years","29 years","30 years","32 years"], ans:2, rule:"Gap-Balancing Average Method: New Member = Old Avg + (New Total Members × Increase)", bullets:["Teacher brings old average (14) + 1 year extra for all 16 persons.","Teacher's age = 14 + (16 × 1) = 30 years."], src:"Arithmetic • Average" },
+  { id:9, sec:"A", secName:"Section A: Arithmetic & DI", en:"At what rate percent per annum will a sum of ₹4,000 yield ₹960 as simple interest in 3 years?", or:"ବାର୍ଷିକ କେତେ ପ୍ରତିଶତ ସରଳ ସୁଧ ହାରରେ ₹4,000 ଟଙ୍କାର 3 ବର୍ଷର ସୁଧ ₹960 ହେବ?", opts:["6%","7.5%","8%","9%"], ans:2, rule:"Rate (R) = (SI × 100) / (P × T)", bullets:["R = (960 × 100) / (4000 × 3) = 96,000 / 12,000 = 8%."], src:"Arithmetic • Simple Interest" },
+  { id:10, sec:"A", secName:"Section A: Arithmetic & DI", en:"A sum of money doubles itself in 8 years at simple interest. In how many years will it become 4 times itself at the same rate?", or:"ସରଳ ସୁଧରେ ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ଟଙ୍କା 8 ବର୍ଷରେ ଦୁଇଗୁଣ ହୁଏ | ସେହି ସମାନ ସୁଧ ହାରରେ ଏହା କେତେ ବର୍ଷରେ 4 ଗୁଣ ହେବ?", opts:["16 years","20 years","24 years","32 years"], ans:2, rule:"SI Multiplier Rule: Time ∝ Interest Earned (n − 1)", bullets:["To double (2P), interest earned = 1P in 8 years.","To become 4 times (4P), interest needed = 3P.","Time = 3 × 8 = 24 years."], src:"Arithmetic • Simple Interest" },
+  { id:11, sec:"A", secName:"Section A: Arithmetic & DI", en:"A can complete a work in 10 days and B can complete it in 15 days. If they work on alternate days starting with A, in how many days will the whole work be finished?", or:"A ଏକ କାମକୁ 10 ଦିନରେ ଏବଂ B ସେହି କାମକୁ 15 ଦିନରେ କରିପାରନ୍ତି | ଯଦି A ପ୍ରଥମେ କାମ ଆରମ୍ଭ କରି ଉଭୟ ଦିନେ ଛଡ଼ା ଦିନେ (Alternate days) କାମ କରନ୍ତି, ତେବେ ସମ୍ପୂର୍ଣ୍ଣ କାମ କେତେ ଦିନରେ ଶେଷ ହେବ?", opts:["10 days","11 days","12 days","12.5 days"], ans:2, rule:"LCM Efficiency Method for Alternate Days", bullets:["Total Work = LCM(10, 15) = 30 units. A = 3 u/day, B = 2 u/day.","2-day cycle (A + B) = 5 units.","30 / 5 = 6 cycles ⇒ 6 × 2 = 12 days."], src:"Arithmetic • Time & Work" },
+  { id:12, sec:"A", secName:"Section A: Arithmetic & DI", en:"A man travels from town P to town Q at a speed of 40 km/hr and returns from Q to P at 60 km/hr. Find his average speed for the whole journey.", or:"ଜଣେ ବ୍ୟକ୍ତି ସହର P ରୁ Q କୁ ଘଣ୍ଟାପ୍ରତି 40 କି.ମି. ବେଗରେ ଯାଆନ୍ତି ଏବଂ Q ରୁ P କୁ ଘଣ୍ଟାପ୍ରତି 60 କି.ମି. ବେଗରେ ଫେରନ୍ତି | ସମଗ୍ର ଯାତ୍ରାରେ ତାଙ୍କର ହାରାହାରି ବେଗ କେତେ?", opts:["45 km/hr","48 km/hr","50 km/hr","52 km/hr"], ans:1, rule:"Equal Distance Average Speed = 2xy / (x + y)", bullets:["Avg Speed = (2 × 40 × 60) / (40 + 60) = 4,800 / 100 = 48 km/hr."], src:"Arithmetic • Time, Speed & Distance" },
+  { id:13, sec:"A", secName:"Section A: Arithmetic & DI", en:"A car covers 120 km at a speed of 40 km/hr and the next 180 km at a speed of 60 km/hr. What is the average speed of the car for the entire journey?", or:"ଗୋଟିଏ କାର୍ ପ୍ରଥମ 120 କି.ମି. ଦୂରତା 40 କି.ମି./ଘଣ୍ଟା ବେଗରେ ଏବଂ ପରବର୍ତ୍ତୀ 180 କି.ମି. ଦୂରତା 60 କି.ମି./ଘଣ୍ଟା ବେଗରେ ଅତିକ୍ରମ କରେ | ସମଗ୍ର ଯାତ୍ରାରେ କାର୍‌ର ହାରାହାରି ବେଗ କେତେ?", opts:["48 km/hr","50 km/hr","52 km/hr","54 km/hr"], ans:1, rule:"Average Speed = Total Distance / Total Time", bullets:["Total Distance = 120 + 180 = 300 km.","Total Time = (120/40) + (180/60) = 3 + 3 = 6 hrs.","Avg Speed = 300 / 6 = 50 km/hr."], src:"Arithmetic • Time, Speed & Distance" },
+  { id:14, sec:"A", secName:"Section A: Arithmetic & DI", en:"Express the recurring decimal 0.454545... as a fraction in its simplest form.", or:"ଆବୃତ୍ତ ଦଶମିକ 0.454545... କୁ ଏହାର ସରଳତମ ଭଗ୍ନାଂଶ ରୂପରେ ପ୍ରକାଶ କରନ୍ତୁ |", opts:["4/9","5/11","9/20","45/98"], ans:1, rule:"Pure Recurring Decimal: 0.abab... = ab / 99", bullets:["0.454545... = 45 / 99.","Dividing numerator and denominator by 9 gives 5/11."], src:"Arithmetic • Fractions & Decimals" },
+  { id:15, sec:"A", secName:"Section A: Arithmetic & DI", en:"The present ages of Ram and Shyam are in the ratio 3 : 4. After 5 years, the ratio of their ages will become 4 : 5. What is Ram's present age?", or:"ରାମ ଏବଂ ଶ୍ୟାମଙ୍କ ବର୍ତ୍ତମାନ ବୟସର ଅନୁପାତ 3 : 4 ଅଟେ | 5 ବର୍ଷ ପରେ ସେମାନଙ୍କ ବୟସର ଅନୁପାତ 4 : 5 ହେବ | ରାମଙ୍କ ବର୍ତ୍ତମାନ ବୟସ କେତେ?", opts:["12 years","15 years","18 years","20 years"], ans:1, rule:"Equal Ratio Gap Method: 3:4 → 4:5 (+1 unit = 5 years)", bullets:["Both ratios increase by 1 unit over 5 years ⇒ 1 unit = 5 years.","Ram's present age = 3 units = 3 × 5 = 15 years."], src:"Arithmetic • Problems on Ages" },
+  { id:16, sec:"A", secName:"Section A: Arithmetic & DI", ref:DI_TABLE_HTML, en:"What is the ratio of Male candidates from Cuttack to Female candidates from Ganjam?", or:"କଟକର ପୁରୁଷ ପ୍ରାର୍ଥୀ ଏବଂ ଗଞ୍ଜାମର ମହିଳା ପ୍ରାର୍ଥୀଙ୍କ ସଂଖ୍ୟାର ଅନୁପାତ କେତେ?", opts:["1:1","2:3","3:2","4:5"], ans:0, rule:"Direct Table Lookup & Ratio Simplification", bullets:["Male (Cuttack) = 600; Female (Ganjam) = 600.","Ratio = 600 : 600 = 1 : 1."], src:"Data Interpretation • Table" },
+  { id:17, sec:"A", secName:"Section A: Arithmetic & DI", ref:DI_TABLE_HTML, en:"What is the average number of Male candidates across all five districts?", or:"ସମସ୍ତ ପାଞ୍ଚୋଟି ଜିଲ୍ଲାର ପୁରୁଷ ପ୍ରାର୍ଥୀଙ୍କ ହାରାହାରି ସଂଖ୍ୟା କେତେ?", opts:["650","700","720","750"], ans:1, rule:"Average = Sum of Observations / Count", bullets:["Total Male = 600 + 800 + 900 + 500 + 700 = 3,500.","Average = 3,500 / 5 = 700."], src:"Data Interpretation • Table" },
+  { id:18, sec:"A", secName:"Section A: Arithmetic & DI", ref:DI_TABLE_HTML, en:"Female candidates from Balasore are what percent of Female candidates from Khordha?", or:"ବାଲେଶ୍ବରର ମହିଳା ପ୍ରାର୍ଥୀଙ୍କ ସଂଖ୍ୟା ଖୋର୍ଦ୍ଧାର ମହିଳା ପ୍ରାର୍ଥୀଙ୍କ ସଂଖ୍ୟାର କେତେ ପ୍ରତିଶତ ଅଟେ?", opts:["30%","35%","40%","45%"], ans:2, rule:"Percentage = (Part / Base) × 100", bullets:["Female (Balasore) = 200; Female (Khordha) = 500.","Percentage = (200 / 500) × 100 = 40%."], src:"Data Interpretation • Table" },
+  { id:19, sec:"A", secName:"Section A: Arithmetic & DI", ref:DI_TABLE_HTML, en:"By what percentage is the total number of candidates in Ganjam more than that in Sambalpur?", or:"ଗଞ୍ଜାମ ଜିଲ୍ଲାର ମୋଟ ପ୍ରାର୍ଥୀଙ୍କ ସଂଖ୍ୟା ସମ୍ବଲପୁର ଜିଲ୍ଲାର ମୋଟ ପ୍ରାର୍ଥୀଙ୍କ ସଂଖ୍ୟାଠାରୁ କେତେ ପ୍ରତିଶତ ଅଧିକ?", opts:["75%","80%","85%","87.5%"], ans:3, rule:"% More = [(Difference) / Smaller Value] × 100", bullets:["Ganjam Total = 900 + 600 = 1,500; Sambalpur Total = 500 + 300 = 800.","% More = [(1500 − 800) / 800] × 100 = (700 / 800) × 100 = 87.5%."], src:"Data Interpretation • Table" },
+  { id:20, sec:"A", secName:"Section A: Arithmetic & DI", ref:DI_TABLE_HTML, en:"What is the ratio of total Male candidates to total Female candidates from all five districts combined?", or:"ସମସ୍ତ ପାଞ୍ଚୋଟି ଜିଲ୍ଲାର ମୋଟ ପୁରୁଷ ପ୍ରାର୍ଥୀ ଏବଂ ମୋଟ ମହିଳା ପ୍ରାର୍ଥୀଙ୍କ ଅନୁପାତ କେତେ?", opts:["5:3","7:4","8:5","9:5"], ans:1, rule:"Total Ratio Simplification", bullets:["Total Male = 3,500; Total Female = 400 + 500 + 600 + 300 + 200 = 2,000.","Ratio = 3,500 : 2,000 = 35 : 20 = 7 : 4."], src:"Data Interpretation • Table" },
+
+  // SECTION B: GENERAL KNOWLEDGE & CURRENT AFFAIRS (21 - 40)
+  { id:21, sec:"B", secName:"Section B: General Knowledge", en:"Which Article of the Indian Constitution abolishes 'Untouchability' in all forms?", or:"ଭାରତୀୟ ସମ୍ବିଧାନର କେଉଁ ଧାରା ସମସ୍ତ ପ୍ରକାର 'ଅସ୍ପୃଶ୍ୟତା'କୁ ଉଚ୍ଛେଦ କରେ?", opts:["Article 15","Article 16","Article 17","Article 18"], ans:2, rule:"Part III — Right to Equality (Articles 14–18)", bullets:["Article 17 abolishes untouchability and forbids its practice in any form.","Article 18 abolishes titles; Article 15 prohibits discrimination."], src:"Indian Polity • PYQ" },
+  { id:22, sec:"B", secName:"Section B: General Knowledge", en:"Under which Article can the Supreme Court issue writs to enforce Fundamental Rights?", or:"ମୌଳିକ ଅଧିକାରର ସୁରକ୍ଷା ପାଇଁ ସୁପ୍ରିମକୋର୍ଟ କେଉଁ ଧାରା ଅନୁଯାୟୀ 'ରିଟ୍' (Writ) ଜାରି କରିପାରିବେ?", opts:["Article 32","Article 226","Article 124","Article 143"], ans:0, rule:"Right to Constitutional Remedies (Article 32)", bullets:["Article 32 empowers the Supreme Court to issue 5 types of writs (Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo Warranto).","Article 226 empowers High Courts to issue writs."], src:"Indian Polity • PYQ" },
+  { id:23, sec:"B", secName:"Section B: General Knowledge", en:"Which Fundamental Right is NOT automatically suspended even during a National Emergency under Article 352?", or:"ଧାରା ୩୫୨ ଅନୁଯାୟୀ ଜାତୀୟ ଜରୁରୀକାଳୀନ ପରିସ୍ଥିତି ସମୟରେ ମଧ୍ୟ କେଉଁ ମୌଳିକ ଅଧିକାର ସ୍ୱୟଂଚାଳିତ ଭାବେ ନିଲମ୍ବିତ ହୁଏ ନାହିଁ?", opts:["Article 14 & 15","Article 19","Article 20 & 21","Article 25 & 26"], ans:2, rule:"44th Amendment Act (1978) & Article 359", bullets:["Articles 20 (Protection in respect of conviction) and 21 (Right to Life & Personal Liberty) can NEVER be suspended even during a National Emergency."], src:"Indian Polity • Tricky" },
+  { id:24, sec:"B", secName:"Section B: General Knowledge", en:"Which waterfall in Odisha is popularly known as 'Matsya Tirtha'?", or:"ଓଡ଼ିଶାର କେଉଁ ଜଳପ୍ରପାତ 'ମତ୍ସ୍ୟ ତୀର୍ଥ' ନାମରେ ପ୍ରସିଦ୍ଧ?", opts:["Barehipani","Duduma","Khandadhar","Joranda"], ans:1, rule:"Odisha Geography & Drainage", bullets:["Duduma Waterfall (175 m) on the Machkund River in Koraput district is known as Matsya Tirtha.","Barehipani & Joranda are inside Similipal (Mayurbhanj)."], src:"Odisha Geography • PYQ" },
+  { id:25, sec:"B", secName:"Section B: General Knowledge", en:"Which major river of Odisha originates outside the state in the Pandrapet hills of Chhattisgarh?", or:"ଓଡ଼ିଶାର କେଉଁ ପ୍ରମୁଖ ନଦୀ ରାଜ୍ୟ ବାହାରେ ଛତିଶଗଡ଼ର ପାଣ୍ଡ୍ରାପେଟ ପାହାଡ଼ରୁ ଉତ୍ପନ୍ନ ହୋଇଛି?", opts:["Baitarani","Rushikulya","Ib","Budhabalanga"], ans:2, rule:"Inter-State vs. Intra-State Rivers of Odisha", bullets:["Ib River (a major left-bank tributary of Mahanadi) rises in the Pandrapet hills of Chhattisgarh.","Baitarani (Gonasika), Rushikulya (Rushimala), and Budhabalanga (Similipal) originate inside Odisha."], src:"Odisha Geography • Tricky" },
+  { id:26, sec:"B", secName:"Section B: General Knowledge", en:"Through how many Indian states does the Tropic of Cancer pass?", or:"କର୍କଟ କ୍ରାନ୍ତି ରେଖା ଭାରତର କେତୋଟି ରାଜ୍ୟ ଦେଇ ଗତି କରିଛି?", opts:["6 States","7 States","8 States","9 States"], ans:2, rule:"23°30' N Latitude across India", bullets:["Passes through 8 states: Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura, and Mizoram."], src:"Indian Geography • PYQ" },
+  { id:27, sec:"B", secName:"Section B: General Knowledge", en:"Which river is known as the 'Sorrow of Bengal' due to its devastating floods?", or:"ଭୟଙ୍କର ବନ୍ୟା ଯୋଗୁଁ କେଉଁ ନଦୀକୁ 'ବଙ୍ଗର ଦୁଃଖ' (Sorrow of Bengal) କୁହାଯାଏ?", opts:["Kosi","Damodar","Hooghly","Subarnarekha"], ans:1, rule:"Famous River Sobriquets", bullets:["Damodar River (rising in Chota Nagpur Plateau) is called the Sorrow of Bengal.","Kosi is called the Sorrow of Bihar; Mahanadi was historically called the Sorrow of Odisha."], src:"Indian Geography • PYQ" },
+  { id:28, sec:"B", secName:"Section B: General Knowledge", en:"Which mountain pass connects the Kullu Valley with the Lahaul and Spiti Valleys of Himachal Pradesh?", or:"କେଉଁ ଗିରିପଥ ହିମାଚଳ ପ୍ରଦେଶର କୁଲୁ ଉପତ୍ୟକାକୁ ଲାହୌଲ ଏବଂ ସ୍ପିତି ଉପତ୍ୟକା ସହିତ ସଂଯୋଗ କରେ?", opts:["Nathu La","Shipki La","Rohtang Pass","Bomdi La"], ans:2, rule:"Himalayan Mountain Passes", bullets:["Rohtang Pass (Pir Panjal Range, HP) connects Kullu Valley with Lahaul & Spiti.","Nathu La is in Sikkim; Bomdi La is in Arunachal Pradesh."], src:"Indian Geography • Tricky" },
+  { id:29, sec:"B", secName:"Section B: General Knowledge", en:"At which Indus Valley Civilization site was the famous 'Great Bath' discovered?", or:"ସିନ୍ଧୁ ସଭ୍ୟତାର କେଉଁ ସ୍ଥାନରୁ ପ୍ରସିଦ୍ଧ 'ବିଶାଳ ସ୍ନାନାଗାର' (Great Bath) ଆବିଷ୍କୃତ ହୋଇଥିଲା?", opts:["Harappa","Mohenjo-daro","Lothal","Kalibangan"], ans:1, rule:"Indus Valley Architecture", bullets:["The Great Bath was excavated at Mohenjo-daro (Larkana district, Sindh).","Lothal is famous for its tidal dockyard."], src:"Ancient History • PYQ" },
+  { id:30, sec:"B", secName:"Section B: General Knowledge", en:"Which minor rock edict of Ashoka mentions his personal name 'Ashoka' instead of 'Devanampiya'?", or:"ଅଶୋକଙ୍କ କେଉଁ ଲଘୁ ଶିଳାଲେଖରେ 'ଦେବାନାମ୍ପିୟ' ପରିବର୍ତ୍ତେ ତାଙ୍କର ବ୍ୟକ୍ତିଗତ ନାମ 'ଅଶୋକ' ଉଲ୍ଲେଖ ଅଛି?", opts:["Maski Edict","Dhauli Edict","Jaugada Edict","Girnar Edict"], ans:0, rule:"Mauryan Epigraphy", bullets:["The Maski Minor Rock Edict (Raichur, Karnataka) along with Gujarra, Nittur, and Udegolam explicitly mentions the personal name 'Ashoka'."], src:"Ancient History • Tricky" },
+  { id:31, sec:"B", secName:"Section B: General Knowledge", en:"Who was the first woman ruler of the Delhi Sultanate?", or:"ଦିଲ୍ଲୀ ସୁଲତାନତର ପ୍ରଥମ ମହିଳା ଶାସକ କିଏ ଥିଲେ?", opts:["Nur Jahan","Razia Sultana","Chand Bibi","Rani Durgavati"], ans:1, rule:"Slave (Mamluk) Dynasty", bullets:["Razia Sultana (daughter of Iltutmish) ruled the Delhi Sultanate from 1236 to 1240 AD."], src:"Medieval History • PYQ" },
+  { id:32, sec:"B", secName:"Section B: General Knowledge", en:"Which Mughal emperor introduced the 'Mansabdari System' in India?", or:"କେଉଁ ମୋଗଲ ସମ୍ରାଟ ଭାରତରେ 'ମନସବଦାରୀ ପ୍ରଥା' ପ୍ରଚଳନ କରିଥିଲେ?", opts:["Babur","Humayun","Akbar","Shah Jahan"], ans:2, rule:"Mughal Civil-Military Administration", bullets:["Akbar introduced the Mansabdari system (Zat and Sawar ranks) in 1571 AD."], src:"Medieval History • PYQ" },
+  { id:33, sec:"B", secName:"Section B: General Knowledge", en:"Who gave the famous slogan 'Swaraj is my birthright and I shall have it'?", or:"'ସ୍ୱରାଜ୍ୟ ମୋର ଜନ୍ମଗତ ଅଧିକାର ଏବଂ ମୁଁ ଏହାକୁ ହାସଲ କରିବି' ବୋଲି ପ୍ରସିଦ୍ଧ ସ୍ଲୋଗାନ କିଏ ଦେଇଥିଲେ?", opts:["Lala Lajpat Rai","Bal Gangadhar Tilak","Bipin Chandra Pal","Subhas Chandra Bose"], ans:1, rule:"Indian Freedom Struggle Slogans", bullets:["Lokmanya Bal Gangadhar Tilak gave this slogan during the Home Rule Movement (1916)."], src:"Modern History • PYQ" },
+  { id:34, sec:"B", secName:"Section B: General Knowledge", en:"Who was the Viceroy of India when the Jallianwala Bagh Massacre took place in 1919?", or:"୧୯୧୯ ମସିହାରେ ଜାଲିଆନାୱାଲାବାଗ ହତ୍ୟାକାଣ୍ଡ ଘଟିବା ସମୟରେ ଭାରତର ଭାଇସରାୟ କିଏ ଥିଲେ?", opts:["Lord Irwin","Lord Reading","Lord Chelmsford","Lord Curzon"], ans:2, rule:"Viceroys of British India", bullets:["Lord Chelmsford was Viceroy (1916–1921) during the Rowlatt Act and Jallianwala Bagh Massacre (13 April 1919)."], src:"Modern History • Tricky" },
+  { id:35, sec:"B", secName:"Section B: General Knowledge", en:"In which year was the Reserve Bank of India (RBI) nationalized?", or:"ଭାରତୀୟ ରିଜର୍ଭ ବ୍ୟାଙ୍କ (RBI) କେଉଁ ମସିହାରେ ଜାତୀୟକରଣ ହୋଇଥିଲା?", opts:["1935","1947","1949","1955"], ans:2, rule:"RBI Establishment vs. Nationalization", bullets:["RBI was established on 1 April 1935 (Hilton Young Commission) and nationalized on 1 January 1949."], src:"Indian Economy • PYQ" },
+  { id:36, sec:"B", secName:"Section B: General Knowledge", en:"Which economic term describes a situation of high inflation combined with high unemployment and slow growth?", or:"ଉଚ୍ଚ ମୁଦ୍ରାସ୍ଫୀତି ସହିତ ଉଚ୍ଚ ବେକାରୀ ଏବଂ ମନ୍ଥର ଅଭିବୃଦ୍ଧିର ସ୍ଥିତିକୁ କେଉଁ ଅର୍ଥନୈତିକ ଶବ୍ଦ ଦ୍ୱାରା ବର୍ଣ୍ଣନା କରାଯାଏ?", opts:["Deflation","Stagflation","Recession","Disinflation"], ans:1, rule:"Macroeconomic Phenomena", bullets:["Stagflation = Stagnant economic growth + high unemployment + high price inflation."], src:"Indian Economy • Tricky" },
+  { id:37, sec:"B", secName:"Section B: General Knowledge", en:"Which Vitamin is essential for normal blood clotting in the human body?", or:"ମନୁଷ୍ୟ ଶରୀରରେ ରକ୍ତ ଜମାଟ ବାନ୍ଧିବା ପାଇଁ କେଉଁ ଭିଟାମିନ୍ ଅତ୍ୟାବଶ୍ୟକ?", opts:["Vitamin A","Vitamin C","Vitamin D","Vitamin K"], ans:3, rule:"Vitamins & Physiological Functions", bullets:["Vitamin K (Phylloquinone) is required for hepatic synthesis of clotting factors (Prothrombin)."], src:"General Science • PYQ" },
+  { id:38, sec:"B", secName:"Section B: General Knowledge", en:"Which blood vessel is the ONLY artery in the human body that carries deoxygenated blood?", or:"ମନୁଷ୍ୟ ଶରୀରର କେଉଁ ରକ୍ତବାହୀ ନଳୀ ଏକମାତ୍ର ଧମନୀ ଯାହା ଅମ୍ଳଜାନହୀନ ରକ୍ତ ପ୍ରବାହିତ କରେ?", opts:["Aorta","Pulmonary Artery","Coronary Artery","Renal Artery"], ans:1, rule:"Human Circulatory System Exception", bullets:["Pulmonary Artery carries deoxygenated blood from the right ventricle to the lungs.","Pulmonary Vein is the only vein carrying oxygenated blood."], src:"General Science • Tricky" },
+  { id:39, sec:"B", secName:"Section B: General Knowledge", en:"Which city in Odisha hosted the 18th Pravasi Bharatiya Divas Convention in January 2025?", or:"ଜାନୁଆରୀ ୨୦୨୫ରେ ଓଡ଼ିଶାର କେଉଁ ସହରରେ ୧୮ତମ ପ୍ରବାସୀ ଭାରତୀୟ ଦିବସ ସମ୍ମିଳନୀ ଅନୁଷ୍ଠିତ ହୋଇଥିଲା?", opts:["Cuttack","Puri","Bhubaneswar","Rourkela"], ans:2, rule:"Odisha National Events", bullets:["Bhubaneswar hosted the 18th Pravasi Bharatiya Divas Convention from 8–10 January 2025."], src:"Current Affairs • PYQ" },
+  { id:40, sec:"B", secName:"Section B: General Knowledge", en:"Which scheme was launched by the Odisha Government to provide ₹50,000 financial assistance to eligible women over 5 years?", or:"ଯୋଗ୍ୟ ମହିଳାମାନଙ୍କୁ ୫ ବର୍ଷ ମଧ୍ୟରେ ୫୦,୦୦୦ ଟଙ୍କାର ଆର୍ଥିକ ସହାୟତା ଯୋଗାଇବା ପାଇଁ ଓଡ଼ିଶା ସରକାର କେଉଁ ଯୋଜନା ଆରମ୍ଭ କରିଛନ୍ତି?", opts:["Mamata Yojana","Subhadra Yojana","Mission Shakti","Lakshmi Yojana"], ans:1, rule:"Odisha State Welfare Schemes", bullets:["Under Subhadra Yojana, eligible women aged 21–60 receive ₹10,000 annually (₹5,000 in two installments) for 5 years = ₹50,000."], src:"Current Affairs • Odisha" },
+
+  // SECTION C: GENERAL ENGLISH (41 - 60)
+  { id:41, sec:"C", secName:"Section C: General English", ref:ENG_PASSAGE_HTML, en:"According to the passage, what is the foundation of an efficient police force?", or:"ଅନୁଚ୍ଛେଦ ଅନୁଯାୟୀ ଏକ ଦକ୍ଷ ପୋଲିସ ବାହିନୀର ମୂଳଦୁଆ କ’ଣ?", opts:["Strict punishment","Discipline","Modern weapons","High salary"], ans:1, rule:"Direct Comprehension Retrieval", bullets:["Sentence 1 explicitly states: 'Discipline is the foundation of an efficient police force.'"], src:"English • Reading Comprehension" },
+  { id:42, sec:"C", secName:"Section C: General English", ref:ENG_PASSAGE_HTML, en:"How does a disciplined police officer behave under pressure?", or:"ଚାପ ମଧ୍ୟରେ ଜଣେ ଶୃଙ୍ଖଳିତ ପୋଲିସ ଅଧିକାରୀ କିପରି ବ୍ୟବହାର କରନ୍ତି?", opts:["Panics easily","Ignores lawful orders","Remains calm and treats citizens fairly","Avoids emergency duties"], ans:2, rule:"Direct Comprehension Retrieval", bullets:["Sentence 3 states: 'A disciplined officer remains calm under pressure... and treats every citizen with fairness and respect.'"], src:"English • Reading Comprehension" },
+  { id:43, sec:"C", secName:"Section C: General English", ref:ENG_PASSAGE_HTML, en:"What complements mental discipline in preparing officers for emergencies?", or:"ଜରୁରୀକାଳୀନ ପରିସ୍ଥିତି ପାଇଁ ଅଧିକାରୀମାନଙ୍କୁ ପ୍ରସ୍ତୁତ କରିବାରେ ମାନସିକ ଶୃଙ୍ଖଳା ସହିତ କ’ଣ ସହାୟକ ହୁଏ?", opts:["Physical fitness and alertness","Long vacations","Administrative paperwork","Public speeches"], ans:0, rule:"Direct Comprehension Retrieval", bullets:["Regular exercise, physical fitness, and alertness prepare personnel to respond swiftly during emergencies."], src:"English • Reading Comprehension" },
+  { id:44, sec:"C", secName:"Section C: General English", ref:ENG_PASSAGE_HTML, en:"When does public trust in the police force grow?", or:"ପୋଲିସ ବାହିନୀ ଉପରେ ଜନସାଧାରଣଙ୍କ ବିଶ୍ୱାସ କେବେ ବୃଦ୍ଧି ପାଏ?", opts:["When rules are relaxed","When officers show integrity and dedication","When emergencies decrease","When citizens avoid police stations"], ans:1, rule:"Direct Comprehension Retrieval", bullets:["Final sentence: 'Ultimately, public trust in the police grows when officers demonstrate integrity, punctuality, and dedication to duty every single day.'"], src:"English • Reading Comprehension" },
+  { id:45, sec:"C", secName:"Section C: General English", ref:ENG_PASSAGE_HTML, en:"Which word from the passage means 'honesty and strong moral principles'?", or:"ଅନୁଚ୍ଛେଦର କେଉଁ ଶବ୍ଦର ଅର୍ଥ 'ସଚ୍ଚୋଟତା ଏବଂ ଦୃଢ଼ ନୈତିକ ନୀତି'?", opts:["Hesitation","Alertness","Integrity","Punctuality"], ans:2, rule:"Contextual Vocabulary", bullets:["'Integrity' means the quality of being honest and having strong moral principles."], src:"English • Reading Comprehension" },
+  { id:46, sec:"C", secName:"Section C: General English", en:"[Tense] By the time the reinforcement team arrived, the protesters ________ the main highway.", or:"[Tense] By the time the reinforcement team arrived, the protesters ________ the main highway.", opts:["block","have blocked","had blocked","will block"], ans:2, rule:"Past Perfect Sequence: By the time + Simple Past (V2), Past Perfect (had + V3)", bullets:["When two past actions occur one after another, the earlier completed action takes 'had + V3' ('had blocked')."], src:"English • Tense (Neetu Singh Ch. 2)" },
+  { id:47, sec:"C", secName:"Section C: General English", en:"[Tense] The night patrol unit ________ this locality every two hours since last Monday.", or:"[Tense] The night patrol unit ________ this locality every two hours since last Monday.", opts:["has been inspecting","is inspecting","inspected","had inspect"], ans:0, rule:"Present Perfect Continuous: has/have + been + V1-ing + since/for + time", bullets:["'Since last Monday' denotes an action starting in the past and continuing into the present."], src:"English • Tense (Neetu Singh Ch. 2)" },
+  { id:48, sec:"C", secName:"Section C: General English", en:"[Tense] If he ________ hard for the physical efficiency test, he will surely qualify.", or:"[Tense] If he ________ hard for the physical efficiency test, he will surely qualify.", opts:["trained","trains","will train","had trained"], ans:1, rule:"Type-1 Conditional: If + Simple Present, Simple Future (will + V1)", bullets:["'Will/shall' is never used inside the 'If' clause; singular subject 'he' takes 'trains'."], src:"English • Conditional Sentences (Ch. 7)" },
+  { id:49, sec:"C", secName:"Section C: General English", en:"[Article] Honesty is ________ best policy for anyone serving in uniform.", or:"[Article] Honesty is ________ best policy for anyone serving in uniform.", opts:["a","an","the","no article"], ans:2, rule:"Definite Article 'The' before Superlative Degree", bullets:["Superlative adjectives ('best') are always preceded by the definite article 'the'."], src:"English • Article" },
+  { id:50, sec:"C", secName:"Section C: General English", en:"[Article] He is ________ honest officer who joined the department ________ year ago.", or:"[Article] He is ________ honest officer who joined the department ________ year ago.", opts:["a, an","an, a","the, an","an, the"], ans:1, rule:"Phonetic Sound Rule for A / An", bullets:["'Honest' starts with a silent 'h' and vowel sound (/ɒ/), so it takes 'an'.","'Year' starts with a consonant 'y' sound (/j/), so it takes 'a'."], src:"English • Article" },
+  { id:51, sec:"C", secName:"Section C: General English", en:"[Article] ________ Mahanadi is the longest river flowing through Odisha.", or:"[Article] ________ Mahanadi is the longest river flowing through Odisha.", opts:["A","An","The","No article"], ans:2, rule:"Definite Article 'The' before Names of Rivers", bullets:["Names of major rivers (The Mahanadi, The Ganga, The Yamuna) take 'The'."], src:"English • Article" },
+  { id:52, sec:"C", secName:"Section C: General English", en:"[Preposition] The accused was charged ________ theft and produced before the magistrate.", or:"[Preposition] The accused was charged ________ theft and produced before the magistrate.", opts:["for","with","of","by"], ans:1, rule:"Fixed Preposition: Charged with (a crime) vs. Accused of", bullets:["In legal/police usage, 'charged' takes 'with' ('charged with theft'), whereas 'accused' takes 'of'."], src:"English • Preposition" },
+  { id:53, sec:"C", secName:"Section C: General English", en:"[Preposition] Every police personnel must abide ________ the code of conduct.", or:"[Preposition] Every police personnel must abide ________ the code of conduct.", opts:["with","to","by","on"], ans:2, rule:"Fixed Preposition: Abide by (rules/laws)", bullets:["'Abide' is always followed by 'by' when meaning to obey or follow a rule."], src:"English • Preposition" },
+  { id:54, sec:"C", secName:"Section C: General English", en:"[Phrasal Verb] The senior inspector ordered the team to ________ the matter thoroughly.", or:"[Phrasal Verb] The senior inspector ordered the team to ________ the matter thoroughly.", opts:["look after","look into","look out","look up"], ans:1, rule:"Phrasal Verbs with 'Look'", bullets:["Look into = investigate/examine; Look after = take care of; Look out = be careful."], src:"English • Phrasal Verb" },
+  { id:55, sec:"C", secName:"Section C: General English", en:"[Phrasal Verb] Never ________ your duties even when the situation becomes challenging.", or:"[Phrasal Verb] Never ________ your duties even when the situation becomes challenging.", opts:["back out of","break into","put out","call off"], ans:0, rule:"Phrasal Verbs in Context", bullets:["Back out of = withdraw from a duty/commitment; Call off = cancel; Put out = extinguish."], src:"English • Phrasal Verb" },
+  { id:56, sec:"C", secName:"Section C: General English", en:"Choose the word nearest in meaning (Synonym) to VIGILANT:", or:"VIGILANT ଶବ୍ଦର ସମାନାର୍ଥକ ଶବ୍ଦ (Synonym) ବାଛନ୍ତୁ:", opts:["Careless","Watchful","Sleepy","Weak"], ans:1, rule:"Synonym Vocabulary", bullets:["Vigilant = keeping careful watch for possible danger or difficulties (Watchful / Alert)."], src:"English • Synonyms" },
+  { id:57, sec:"C", secName:"Section C: General English", en:"Choose the word opposite in meaning (Antonym) to BRAVERY:", or:"BRAVERY ଶବ୍ଦର ବିପରୀତ ଶବ୍ଦ (Antonym) ବାଛନ୍ତୁ:", opts:["Courage","Valor","Cowardice","Strength"], ans:2, rule:"Antonym Vocabulary", bullets:["Bravery = courageous behavior; its exact opposite is Cowardice (lack of courage)."], src:"English • Antonyms" },
+  { id:58, sec:"C", secName:"Section C: General English", en:"Identify the correctly spelt word:", or:"ସଠିକ୍ ବନାନ ଥିବା ଶବ୍ଦଟି ବାଛନ୍ତୁ:", opts:["Surveilance","Surveillance","Survellance","Survaillance"], ans:1, rule:"High-Frequency Exam Spelling", bullets:["Correct spelling: S-U-R-V-E-I-L-L-A-N-C-E (double 'l', 'ei' after 'v')."], src:"English • Spellings" },
+  { id:59, sec:"C", secName:"Section C: General English", en:"Choose the correct meaning of the idiom: 'To catch red-handed'", or:"'To catch red-handed' ରୂଢ଼ିଟିର ସଠିକ୍ ଅର୍ଥ ବାଛନ୍ତୁ:", opts:["To paint one's hands red","To catch someone in the act of committing a crime","To release a suspect early","To get injured during duty"], ans:1, rule:"Idiom & Phrase", bullets:["'To catch red-handed' means to apprehend someone while they are actively committing an offense."], src:"English • Idioms & Phrases" },
+  { id:60, sec:"C", secName:"Section C: General English", en:"One-word substitution: 'A person who breaks into a house to steal'", or:"ଏକ ପଦରେ ପ୍ରକାଶ କରନ୍ତୁ: 'A person who breaks into a house to steal'", opts:["Patriot","Burglar","Witness","Warden"], ans:1, rule:"One-Word Substitution", bullets:["Burglar = a person who illegally enters a building/house to commit theft."], src:"English • One-Word Substitution" },
+
+  // SECTION D: ODIA LANGUAGE & GRAMMAR (61 - 80)
+  { id:61, sec:"D", secName:"Section D: Odia Language", ref:ODIA_PASSAGE_HTML, en:"ଉତ୍କଳମଣି ଗୋପବନ୍ଧୁ ଦାସ କେଉଁଠାରେ ଜନ୍ମଗ୍ରହଣ କରିଥିଲେ?", or:"Where was Utkalamani Gopabandhu Das born?", opts:["ସତ୍ୟବାଦୀ","ସୁଆଣ୍ଡୋ","ସାକ୍ଷୀଗୋପାଳ","କଟକ"], ans:1, rule:"ଅନୁଚ୍ଛେଦ ଆଧାରିତ ପ୍ରଶ୍ନ", bullets:["ଉତ୍କଳମଣି ଗୋପବନ୍ଧୁ ଦାସ ପୁରୀ ଜିଲ୍ଲାର ସୁଆଣ୍ଡୋ ଗ୍ରାମରେ ଜନ୍ମଗ୍ରହଣ କରିଥିଲେ ।"], src:"ଓଡ଼ିଆ ଗଦ୍ୟାଂଶ" },
+  { id:62, sec:"D", secName:"Section D: Odia Language", ref:ODIA_PASSAGE_HTML, en:"ଗୋପବନ୍ଧୁ ଦାସ କେଉଁ ବିଦ୍ୟାଳୟର ପ୍ରତିଷ୍ଠାତା ଥିଲେ?", or:"Which school did Gopabandhu Das establish?", opts:["ରେଭେନ୍ସା ବିଦ୍ୟାଳୟ","ସତ୍ୟବାଦୀ ବନବିଦ୍ୟାଳୟ","ଉତ୍କଳ ବିଶ୍ୱବିଦ୍ୟାଳୟ","ବକ୍ସି ଜଗବନ୍ଧୁ ବିଦ୍ୟାଳୟ"], ans:1, rule:"ଅନୁଚ୍ଛେଦ ଆଧାରିତ ପ୍ରଶ୍ନ", bullets:["ସେ ପୁରୀର ସାକ୍ଷୀଗୋପାଳଠାରେ ସତ୍ୟବାଦୀ ବନବିଦ୍ୟାଳୟ ପ୍ରତିଷ୍ଠା କରିଥିଲେ ।"], src:"ଓଡ଼ିଆ ଗଦ୍ୟାଂଶ" },
+  { id:63, sec:"D", secName:"Section D: Odia Language", ref:ODIA_PASSAGE_HTML, en:"ଓଡ଼ିଆ ଭାଷା ଓ ସାହିତ୍ୟର ପ୍ରସାର ପାଇଁ ଗୋପବନ୍ଧୁ କେଉଁ ସମ୍ବାଦପତ୍ର ପ୍ରତିଷ୍ଠା କରିଥିଲେ?", or:"Which newspaper did Gopabandhu establish for the promotion of Odia language and literature?", opts:["ଉତ୍କଳ ଦୀପିକା","ସମ୍ବଲପୁର ହିତୈଷିଣୀ","ସମାଜ","ପ୍ରଜାତନ୍ତ୍ର"], ans:2, rule:"ଅନୁଚ୍ଛେଦ ଆଧାରିତ ପ୍ରଶ୍ନ", bullets:["୧୯୧୯ ମସିହାରେ ଗୋପବନ୍ଧୁ ଦାସ 'ସମାଜ' ସମ୍ବାଦପତ୍ର ପ୍ରତିଷ୍ଠା କରିଥିଲେ ।"], src:"ଓଡ଼ିଆ ଗଦ୍ୟାଂଶ" },
+  { id:64, sec:"D", secName:"Section D: Odia Language", ref:ODIA_PASSAGE_HTML, en:"ଲୋକମାନେ ତାଙ୍କୁ 'ଉତ୍କଳମଣି' ଉପାଧିରେ କାହିଁକି ଭୂଷିତ କରିଥିଲେ?", or:"Why did people confer the title 'Utkalamani' upon him?", opts:["ଧନସମ୍ପତ୍ତି ପାଇଁ","ନିଃସ୍ୱାର୍ଥପର ଦେଶସେବା ଓ ତ୍ୟାଗ ପାଇଁ","ରାଜନୈତିକ କ୍ଷମତା ପାଇଁ","ବିଦେଶ ଭ୍ରମଣ ପାଇଁ"], ans:1, rule:"ଅନୁଚ୍ଛେଦ ଆଧାରିତ ପ୍ରଶ୍ନ", bullets:["ତାଙ୍କର ନିଃସ୍ୱାର୍ଥପର ଦେଶସେବା ଓ ତ୍ୟାଗ ପାଇଁ ଲୋକମାନେ ତାଙ୍କୁ 'ଉତ୍କଳମଣି' ଉପାଧି ଦେଇଥିଲେ ।"], src:"ଓଡ଼ିଆ ଗଦ୍ୟାଂଶ" },
+  { id:65, sec:"D", secName:"Section D: Odia Language", ref:ODIA_PASSAGE_HTML, en:"'ତ୍ୟାଗ' ଶବ୍ଦର ବିପରୀତ ଅର୍ଥବୋଧକ ଶବ୍ଦ କ’ଣ ହେବ?", or:"What is the antonym of the word 'ତ୍ୟାଗ'?", opts:["ଗ୍ରହଣ / ଭୋଗ","ଦାନ","ବର୍ଜନ","ସମର୍ପଣ"], ans:0, rule:"ବିପରୀତ ଅର୍ଥବୋଧକ ଶବ୍ଦ", bullets:["'ତ୍ୟାଗ' ଶବ୍ଦର ବିପରୀତ ଶବ୍ଦ ହେଉଛି 'ଗ୍ରହଣ' ବା 'ଭୋଗ' ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ବିପରୀତ ଶବ୍ଦ" },
+  { id:66, sec:"D", secName:"Section D: Odia Language", en:"'ବିଦ୍ୟାଳୟ' ଶବ୍ଦର ସନ୍ଧି ବିଚ୍ଛେଦ କ’ଣ ହେବ?", or:"What is the Sandhi Vicheda of 'ବିଦ୍ୟାଳୟ'?", opts:["ବିଦ୍ୟା + ଆଳୟ","ବିଦ୍ୟ + ଆଳୟ","ବିଦ୍ୟା + ଅଳୟ","ବିଦି + ଆଳୟ"], ans:0, rule:"ସ୍ୱର ସନ୍ଧି ନିୟମ (ଆ + ଆ = ଆ)", bullets:["ବିଦ୍ୟା + ଆଳୟ = ବିଦ୍ୟାଳୟ (ସବର୍ଣ୍ଣ ଦୀର୍ଘ ସନ୍ଧି) ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ସନ୍ଧି" },
+  { id:67, sec:"D", secName:"Section D: Odia Language", en:"'ମହୋତ୍ସବ' ଶବ୍ଦର ସଠିକ୍ ସନ୍ଧି ବିଚ୍ଛେଦ ବାଛନ୍ତୁ:", or:"Choose the correct Sandhi Vicheda of 'ମହୋତ୍ସବ':", opts:["ମହ + ଉତ୍ସବ","ମହା + ଉତ୍ସବ","ମହୋ + ଉତ୍ସବ","ମହା + ଓତ୍ସବ"], ans:1, rule:"ଗୁଣ ସନ୍ଧି ନିୟମ (ଆ + ଉ = ଓ)", bullets:["ମହା + ଉତ୍ସବ = ମହୋତ୍ସବ ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ସନ୍ଧି" },
+  { id:68, sec:"D", secName:"Section D: Odia Language", en:"'ରାମ ଜଣେ ସାଧୁ ବାଳକ ।' — ଏଠାରେ 'ସାଧୁ' ପଦଟି କି ପ୍ରକାର ବିଶେଷଣ?", or:"In 'ରାମ ଜଣେ ସାଧୁ ବାଳକ', what type of adjective (Bisesana) is 'ସାଧୁ'?", opts:["ସଂଖ୍ୟାବାଚକ ବିଶେଷଣ","ଗୁଣବାଚକ ବିଶେଷଣ","ପରିମାଣବାଚକ ବିଶେଷଣ","କ୍ରିୟା ବିଶେଷଣ"], ans:1, rule:"ବିଶେଷଣ ପ୍ରକାରଭେଦ", bullets:["ଯେଉଁ ବିଶେଷଣ ପଦ ବିଶେଷ୍ୟ ପଦର ଗୁଣ ବା ଧର୍ମକୁ ପ୍ରକାଶ କରେ, ତାହା ଗୁଣବାଚକ ବିଶେଷଣ ('ସାଧୁ') ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ବିଶେଷଣ" },
+  { id:69, sec:"D", secName:"Section D: Odia Language", en:"'ଆକାଶ' ଶବ୍ଦର ବିଶେଷଣ ରୂପ କ’ଣ ହେବ?", or:"What is the adjective (Bisesana) form of 'ଆକାଶ'?", opts:["ଆକାଶୀୟ","ଆକାଶୀ","ଅମ୍ବର","ଗଗନ"], ans:0, rule:"ବିଶେଷ୍ୟରୁ ବିଶେଷଣ ରୂପାନ୍ତର", bullets:["'ଆକାଶ' (ବିଶେଷ୍ୟ) ର ବିଶେଷଣ ରୂପ ହେଉଛି 'ଆକାଶୀୟ' (ଯଥା: ଆକାଶୀୟ ପିଣ୍ଡ) ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ବିଶେଷଣ" },
+  { id:70, sec:"D", secName:"Section D: Odia Language", en:"'ଅନୁରାଗ' ଶବ୍ଦର ବିପରୀତ ଶବ୍ଦ କ’ଣ?", or:"What is the antonym of 'ଅନୁରାଗ'?", opts:["ପ୍ରେମ","ବିରାଗ","ସ୍ନେହ","ସରାଗ"], ans:1, rule:"ବିପରୀତ ଅର୍ଥବୋଧକ ଶବ୍ଦ", bullets:["'ଅନୁରାଗ' (ଆସକ୍ତି) ର ବିପରୀତ ଶବ୍ଦ ହେଉଛି 'ବିରାଗ' ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ବିପରୀତ ଶବ୍ଦ" },
+  { id:71, sec:"D", secName:"Section D: Odia Language", en:"'ଆବିର୍ଭାବ' ଶବ୍ଦର ବିପରୀତ ଶବ୍ଦ ବାଛନ୍ତୁ:", or:"Choose the antonym of 'ଆବିର୍ଭାବ':", opts:["ଉଦ୍ଭବ","ତିରୋଭାବ","ପ୍ରକାଶ","ସୃଷ୍ଟି"], ans:1, rule:"ବିପରୀତ ଅର୍ଥବୋଧକ ଶବ୍ଦ", bullets:["'ଆବିର୍ଭାବ' (ପ୍ରକାଶ ପାଇବା) ର ବିପରୀତ ଶବ୍ଦ ହେଉଛି 'ତିରୋଭାବ' (ଅଦୃଶ୍ୟ ହେବା) ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ବିପରୀତ ଶବ୍ଦ" },
+  { id:72, sec:"D", secName:"Section D: Odia Language", en:"'କୃତଜ୍ଞ' ଶବ୍ଦର ବିପରୀତ ଅର୍ଥବୋଧକ ଶବ୍ଦ କେଉଁଟି?", or:"Which is the antonym of 'କୃତଜ୍ଞ'?", opts:["ଅକୃତଜ୍ଞ","କୃତଘ୍ନ","ଉପକାରୀ","ବିଶ୍ୱାସୀ"], ans:1, rule:"ବିପରୀତ ଅର୍ଥବୋଧକ ଶବ୍ଦ", bullets:["ଉପକାର ମାନୁଥିବା ବ୍ୟକ୍ତି 'କୃତଜ୍ଞ' ଏବଂ ଉପକାର ଭୁଲିଯାଉଥିବା ବ୍ୟକ୍ତି 'କୃତଘ୍ନ' ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ବିପରୀତ ଶବ୍ଦ" },
+  { id:73, sec:"D", secName:"Section D: Odia Language", en:"'ପଦ୍ମ' ଶବ୍ଦର ପ୍ରତିଶବ୍ଦ କେଉଁଟି ନୁହେଁ?", or:"Which of the following is NOT a synonym of 'ପଦ୍ମ'?", opts:["ଅରବିନ୍ଦ","ପଙ୍କଜ","ସରୋଜ","ସଲିଳ"], ans:3, rule:"ପ୍ରତିଶବ୍ଦ / ସମାନାର୍ଥକ ଶବ୍ଦ", bullets:["ଅରବିନ୍ଦ, ପଙ୍କଜ, ସରୋଜ — ଏସବୁ ପଦ୍ମର ପ୍ରତିଶବ୍ଦ । 'ସଲିଳ' ର ଅର୍ଥ 'ଜଳ' ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ପ୍ରତିଶବ୍ଦ" },
+  { id:74, sec:"D", secName:"Section D: Odia Language", en:"'ସୂର୍ଯ୍ୟ' ଶବ୍ଦର ସଠିକ୍ ପ୍ରତିଶବ୍ଦ ବାଛନ୍ତୁ:", or:"Choose the correct synonym of 'ସୂର୍ଯ୍ୟ':", opts:["ଶଶାଙ୍କ","ଦିବାକର","ସୁଧାକର","ମୟଙ୍କ"], ans:1, rule:"ପ୍ରତିଶବ୍ଦ / ସମାନାର୍ଥକ ଶବ୍ଦ", bullets:["'ଦିବାକର' (ରବି, ଭାସ୍କର, ଆଦିତ୍ୟ) ସୂର୍ଯ୍ୟର ପ୍ରତିଶବ୍ଦ । ଶଶାଙ୍କ, ସୁଧାକର ଓ ମୟଙ୍କ ଚନ୍ଦ୍ରର ପ୍ରତିଶବ୍ଦ ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ପ୍ରତିଶବ୍ଦ" },
+  { id:75, sec:"D", secName:"Section D: Odia Language", en:"'ଅନ୍ଧର ଲଉଡ଼ି' — ଏହି ରୂଢ଼ିଟିର ସଠିକ୍ ଅର୍ଥ କ’ଣ?", or:"What is the exact meaning of the Odia idiom 'ଅନ୍ଧର ଲଉଡ଼ି'?", opts:["ଅନ୍ଧ ଲୋକର ବାଡ଼ି","ଅସହାୟର ଏକମାତ୍ର ସହାୟ","ଅନ୍ଧାରରେ ଚାଲିବା","ଦୃଷ୍ଟିହୀନ ହେବା"], ans:1, rule:"କ୍ରିୟାହୀନ ରୂଢ଼ି", bullets:["'ଅନ୍ଧର ଲଉଡ଼ି' ରୂଢ଼ିଟିର ଅର୍ଥ ହେଉଛି 'ଅସହାୟର ଏକମାତ୍ର ସହାୟ' ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ରୂଢ଼ି ଓ ପ୍ରବାଦ" },
+  { id:76, sec:"D", secName:"Section D: Odia Language", en:"'ଆକାଶ କଇଁଆ ଚିଲିକା ମାଛ' ରୂଢ଼ିଟି କେଉଁ ଅର୍ଥରେ ବ୍ୟବହୃତ ହୁଏ?", or:"In what sense is the idiom 'ଆକାଶ କଇଁଆ ଚିଲିକା ମାଛ' used?", opts:["ସହଜରେ ମିଳୁଥିବା ବସ୍ତୁ","ଅସମ୍ଭବ ବସ୍ତୁ ବା କଥା","ସୁସ୍ୱାଦୁ ଖାଦ୍ୟ","ଦୂର ଯାତ୍ରା"], ans:1, rule:"ତୁଳନାତ୍ମକ ରୂଢ଼ି", bullets:["'ଆକାଶ କଇଁଆ ଚିଲିକା ମାଛ' ର ଅର୍ଥ ଅସମ୍ଭବ ବସ୍ତୁ ବା କଥା ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ରୂଢ଼ି ଓ ପ୍ରବାଦ" },
+  { id:77, sec:"D", secName:"Section D: Odia Language", en:"ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁ ବନାନଟି ଶୁଦ୍ଧ?", or:"Which of the following Odia spellings is correct?", opts:["ଆଶିର୍ବାଦ","ଆଶୀର୍ବାଦ","ଆର୍ଶୀବାଦ","ଆଶିରବାଦ"], ans:1, rule:"ଶୁଦ୍ଧ ବନାନ", bullets:["ଶୁଦ୍ଧ ବନାନ ହେଉଛି 'ଆଶୀର୍ବାଦ' (ଶ ରେ ଦୀର୍ଘ ଈ-କାର ଏବଂ ବ ଉପରେ ରେଫ୍) ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ଶୁଦ୍ଧ ଶବ୍ଦ" },
+  { id:78, sec:"D", secName:"Section D: Odia Language", en:"ଶୁଦ୍ଧ ଶବ୍ଦଟିକୁ ଚିହ୍ନଟ କରନ୍ତୁ:", or:"Identify the correctly spelt Odia word:", opts:["ଭୌଗଳିକ","ଭୌଗୋଳିକ","ଭୋଗୋଳିକ","ଭୌଗୋଳୀକ"], ans:1, rule:"ଶୁଦ୍ଧ ବନାନ (ଇକ ପ୍ରତ୍ୟୟ)", bullets:["ଭୂଗୋଳ + ଇକ = 'ଭୌଗୋଳିକ' (ଗ ରେ ଓ-କାର ଏବଂ ଳ ରେ ହ୍ରସ୍ୱ ଇ-କାର) ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ଶୁଦ୍ଧ ଶବ୍ଦ" },
+  { id:79, sec:"D", secName:"Section D: Odia Language", en:"ଯାହା ପୂର୍ବେ କେବେ ଘଟି ନଥିଲା — ଏକ ପଦରେ ପ୍ରକାଶ କରନ୍ତୁ:", or:"Express in one word: ଯାହା ପୂର୍ବେ କେବେ ଘଟି ନଥିଲା", opts:["ଅଭୂତପୂର୍ବ","ଅପୂର୍ବ","ଅଦ୍ଭୁତ","ଅବିଶ୍ୱସନୀୟ"], ans:0, rule:"ଏକପଦୀକରଣ", bullets:["ଯାହା ପୂର୍ବେ କେବେ ଘଟି ନଥିଲା = 'ଅଭୂତପୂର୍ବ' ।"], src:"ଓଡ଼ିଆ ବ୍ୟାକରଣ • ଏକପଦୀକରଣ" },
+  { id:80, sec:"D", secName:"Section D: Odia Language", en:"'Truth always triumphs.' — ଏହାର ସଠିକ୍ ଓଡ଼ିଆ ଅନୁବାଦ କ’ଣ ହେବ?", or:"What is the accurate Odia translation of 'Truth always triumphs.'?", opts:["ସତ୍ୟର ସର୍ବଦା ଜୟ ହୁଏ ।","ସତ୍ୟ କହିବା ଉଚିତ୍ ।","ମିଥ୍ୟାର ସର୍ବଦା ଜୟ ହୁଏ ।","ସତ୍ୟ ହିଁ ଭଗବାନ ।"], ans:0, rule:"ଇଂରାଜୀରୁ ଓଡ଼ିଆ ଅନୁବାଦ", bullets:["Truth = ସତ୍ୟ, always = ସର୍ବଦା, triumphs = ଜୟ ହୁଏ → 'ସତ୍ୟର ସର୍ବଦା ଜୟ ହୁଏ ।'"], src:"ଓଡ଼ିଆ ଭାଷା • ଅନୁବାଦ" },
+
+  // SECTION E: LOGICAL REASONING (81 - 90)
+  { id:81, sec:"E", secName:"Section E: Logical Reasoning", en:"[Blood Relation] Pointing to a woman in a photograph, Vikram said, 'Her mother's only daughter is my son's mother.' How is Vikram related to the woman in the photograph?", or:"ଫଟୋରେ ଥିବା ଜଣେ ମହିଳାଙ୍କୁ ଦେଖାଇ ବିକ୍ରମ କହିଲେ, 'ତାଙ୍କ ମାଆଙ୍କର ଏକମାତ୍ର ଝିଅ ହେଉଛନ୍ତି ମୋ ପୁଅର ମାଆ ।' ଫଟୋରେ ଥିବା ମହିଳାଙ୍କ ସହିତ ବିକ୍ରମଙ୍କର ସମ୍ପର୍କ କ’ଣ?", opts:["Brother (ଭାଇ)","Husband (ସ୍ୱାମୀ)","Father (ପିତା)","Son-in-law (ଜ୍ୱାଇଁ)"], ans:1, rule:"Self-Reference Blood Relation Deduction", bullets:["'Her mother's only daughter' = the woman in the photograph herself.","Since she is Vikram's son's mother, Vikram is her Husband."], src:"Logical Reasoning • Blood Relation" },
+  { id:82, sec:"E", secName:"Section E: Logical Reasoning", en:"[Order & Ranking] In a row of cadets, Aman is 14th from the left end and Bharat is 19th from the right end. When they interchange their positions, Aman becomes 23rd from the left end. How many cadets are there in the row?", or:"କ୍ୟାଡେଟମାନଙ୍କ ଏକ ଧାଡ଼ିରେ ଅମନ ବାମ ପଟରୁ 14ତମ ଏବଂ ଭରତ ଡାହାଣ ପଟରୁ 19ତମ ସ୍ଥାନରେ ଅଛନ୍ତି | ଯେତେବେଳେ ସେମାନେ ପରସ୍ପରର ସ୍ଥାନ ବଦଳ କରନ୍ତି, ଅମନ ବାମ ପଟରୁ 23ତମ ସ୍ଥାନରେ ରୁହନ୍ତି | ଧାଡ଼ିରେ ମୋଟ କେତେ ଜଣ କ୍ୟାଡେଟ ଅଛନ୍ତି?", opts:["40","41","42","43"], ans:1, rule:"Position Interchange Total = (New Position of 1st + Old Position of 2nd) − 1", bullets:["After interchange, Aman occupies Bharat's original spot (which was 19th from right and is now 23rd from left).","Total = (23 + 19) − 1 = 41 cadets."], src:"Logical Reasoning • Order & Ranking" },
+  { id:83, sec:"E", secName:"Section E: Logical Reasoning", en:"[Seating Arrangement] Six friends P, Q, R, S, T, and U are sitting in a circle facing the centre. P is second to the left of Q. R is sitting opposite to P. T is to the immediate right of R. U is not sitting next to Q. Who is sitting to the immediate left of Q?", or:"ଛଅ ଜଣ ବନ୍ଧୁ P, Q, R, S, T ଏବଂ U କେନ୍ଦ୍ର ଆଡ଼କୁ ମୁହଁ କରି ଏକ ବୃତ୍ତରେ ବସିଛନ୍ତି | P, Q ର ବାମ ପଟରୁ ଦ୍ୱିତୀୟ ସ୍ଥାନରେ ବସିଛି | R, P ର ବିପରୀତ ଦିଗରେ ବସିଛି | T, R ର ଠିକ୍ ଡାହାଣ ପଟରେ ବସିଛି | U, Q ପାଖରେ ବସି ନାହିଁ | ତେବେ Q ର ଠିକ୍ ବାମ ପଟରେ କିଏ ବସିଛି?", opts:["S","T","U","R"], ans:0, rule:"6-Person Circular Arrangement (Facing Centre)", bullets:["Facing centre: clockwise = Left, anti-clockwise = Right.","Clockwise sequence around circle: Q → S (1st left of Q) → P (2nd left of Q) → U (between P & T, not next to Q) → T (immediate right of R) → R (opposite P).","Therefore, S is sitting to the immediate left of Q."], src:"Logical Reasoning • Sitting Arrangement" },
+  { id:84, sec:"E", secName:"Section E: Logical Reasoning", en:"[Puzzle — Floor Based] Five officers A, B, C, D, and E live on five different floors of a building numbered 1 (ground floor) to 5 (top floor). C lives on Floor 4. Only two officers live between C and A. B lives immediately above E. Who lives on Floor 3?", or:"ପାଞ୍ଚ ଜଣ ଅଧିକାରୀ A, B, C, D ଏବଂ E ଗୋଟିଏ କୋଠାର 1 (ତଳ ମହଲା) ରୁ 5 (ଉପର ମହଲା) ପର୍ଯ୍ୟନ୍ତ ପାଞ୍ଚଟି ଭିନ୍ନ ମହଲାରେ ରୁହନ୍ତି | C, 4ର୍ଥ ମହଲାରେ ରୁହନ୍ତି | C ଏବଂ A ମଧ୍ୟରେ କେବଳ ଦୁଇ ଜଣ ଅଧିକାରୀ ରୁହନ୍ତି | B, E ର ଠିକ୍ ଉପର ମହଲାରେ ରୁହନ୍ତି | ତେବେ 3ୟ ମହଲାରେ କିଏ ରୁହନ୍ତି?", opts:["B","D","E","A"], ans:0, rule:"5-Floor Vertical Grid Elimination", bullets:["Floor 4 = C. Two floors between C(4) and A fixes A = Floor 1.","Remaining floors: 5, 3, 2. Since B lives immediately above E, B = Floor 3 and E = Floor 2, leaving D = Floor 5.","Therefore, B lives on Floor 3."], src:"Logical Reasoning • Floor Puzzle" },
+  { id:85, sec:"E", secName:"Section E: Logical Reasoning", en:"[Distance & Direction — Shadow] One morning after sunrise, Suresh and Ramesh were standing in a ground facing each other. The shadow of Ramesh fell exactly to the right of Suresh. Which direction was Ramesh facing?", or:"ଦିନେ ସକାଳେ ସୂର୍ଯ୍ୟୋଦୟ ପରେ ସୁରେଶ ଏବଂ ରମେଶ ଏକ ପଡ଼ିଆରେ ପରସ୍ପର ଆଡ଼କୁ ମୁହଁ କରି ଠିଆ ହୋଇଥିଲେ | ରମେଶଙ୍କ ଛାଇ ଠିକ୍ ସୁରେଶଙ୍କ ଡାହାଣ ପଟରେ ପଡ଼ୁଥିଲା | ତେବେ ରମେଶ କେଉଁ ଦିଗକୁ ମୁହଁ କରି ଠିଆ ହୋଇଥିଲେ?", opts:["North (ଉତ୍ତର)","South (ଦକ୍ଷିଣ)","East (ପୂର୍ବ)","West (ପଶ୍ଚିମ)"], ans:1, rule:"Morning Sun (East) ⇒ Shadow falls towards West", bullets:["In the morning, all shadows fall towards the West.","Shadow is to Suresh's right ⇒ West is to Suresh's right ⇒ Suresh faces North.","Since Ramesh faces Suresh face-to-face, Ramesh is facing South."], src:"Logical Reasoning • Direction & Shadow" },
+  { id:86, sec:"E", secName:"Section E: Logical Reasoning", en:"[Number Series] Find the missing term in the given number series: 7, 16, 34, 70, 142, ?", or:"ପ୍ରଦତ୍ତ ସଂଖ୍ୟା ଶୃଙ୍ଖଳାରେ ଲୁପ୍ତ ସଂଖ୍ୟାଟି ନିର୍ଣ୍ଣୟ କରନ୍ତୁ: 7, 16, 34, 70, 142, ?", opts:["280","284","286","290"], ans:2, rule:"Geometric Doubling + Constant Offset (×2 + 2)", bullets:["7 × 2 + 2 = 16; 16 × 2 + 2 = 34; 34 × 2 + 2 = 70; 70 × 2 + 2 = 142.","Next term = 142 × 2 + 2 = 286."], src:"Logical Reasoning • Number Series" },
+  { id:87, sec:"E", secName:"Section E: Logical Reasoning", en:"[Chinese Coding] In a certain code language: 'pa ki ta' means 'brave police officer'; 'ta lo nu' means 'officer on duty'; 'ki mu re' means 'brave and honest'. What is the code for 'police'?", or:"ଏକ ସାଙ୍କେତିକ ଭାଷାରେ 'pa ki ta' ର ଅର୍ଥ 'brave police officer', 'ta lo nu' ର ଅର୍ଥ 'officer on duty', ଏବଂ 'ki mu re' ର ଅର୍ଥ 'brave and honest' ହୁଏ, ତେବେ 'police' ପାଇଁ କେଉଁ କୋଡ୍ ବ୍ୟବହୃତ ହୋଇଛି?", opts:["ta","ki","pa","nu"], ans:2, rule:"Common Word Elimination in Substitutional Coding", bullets:["Statements 1 & 2 share 'officer' = 'ta'.","Statements 1 & 3 share 'brave' = 'ki'.","Remaining word in Statement 1: 'police' = 'pa'."], src:"Logical Reasoning • Chinese Coding" },
+  {
+    id:88, sec:"E", secName:"Section E: Logical Reasoning",
+    en:"[Figure Series] Study the four problem figures (Fig 1 to Fig 4) showing the movement and rotation of the arrow inside the square frame, and select the correct 5th figure (?) from the options:",
+    or:"ବର୍ଗକ୍ଷେତ୍ର ମଧ୍ୟରେ ଥିବା ତୀର ଚିହ୍ନର ଘୂର୍ଣ୍ଣନ ଓ ସ୍ଥାନ ପରିବର୍ତ୍ତନକୁ ଲକ୍ଷ୍ୟ କରି 5ମ ଚିତ୍ର (?) ବାଛନ୍ତୁ:",
+    figStrip: [
+      { label:"Fig 1", svg: svgQ88(0) },
+      { label:"Fig 2", svg: svgQ88(1) },
+      { label:"Fig 3", svg: svgQ88(2) },
+      { label:"Fig 4", svg: svgQ88(3) },
+      { label:"Fig 5 (?)", svg: `<svg width="78" height="78" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="3" stroke-dasharray="6 4"/><text x="50" y="62" text-anchor="middle" font-size="36" font-weight="900" fill="#b45309">?</text></svg>` }
+    ],
+    optSvgs: [ svgQ88(0), svgQ88(5), svgQ88(4), svgQ88(6) ],
+    opts:["Top-Left corner, Arrow pointing North (↑)","Top-Right corner, Arrow pointing North (↑)","Top-Left corner, Arrow pointing South (↓)","Bottom-Right corner, Arrow pointing East (→)"],
+    ans:0,
+    rule:"90° Clockwise Corner Hop + 90° Clockwise Arrow Rotation",
+    bullets:["Fig 1 → Fig 2 → Fig 3 → Fig 4 moves clockwise across corners (TL → TR → BR → BL) while rotating 90° clockwise (↑ → → → ↓ → ←).","On Step 5, it returns to Top-Left corner pointing North (↑), matching Option (A)."],
+    src:"Non-Verbal Reasoning • Figure Series"
+  },
+  {
+    id:89, sec:"E", secName:"Section E: Logical Reasoning",
+    en:"[Figure Series] Observe the progression of polygons and shading across Fig 1 to Fig 4, and choose the 5th figure (?) that completes the series:",
+    or:"ଚିତ୍ର 1 ରୁ 4 ମଧ୍ୟରେ ବହୁଭୁଜର ବାହୁ ସଂଖ୍ୟା ଓ ରଙ୍ଗର ପରିବର୍ତ୍ତନକୁ ଅନୁଧ୍ୟାନ କରି 5ମ ଚିତ୍ର (?) ନିର୍ଣ୍ଣୟ କରନ୍ତୁ:",
+    figStrip: [
+      { label:"Fig 1 (3)", svg: svgQ89(3, false) },
+      { label:"Fig 2 (4)", svg: svgQ89(4, true) },
+      { label:"Fig 3 (5)", svg: svgQ89(5, false) },
+      { label:"Fig 4 (6)", svg: svgQ89(6, true) },
+      { label:"Fig 5 (?)", svg: `<svg width="78" height="78" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="3" stroke-dasharray="6 4"/><text x="50" y="62" text-anchor="middle" font-size="36" font-weight="900" fill="#b45309">?</text></svg>` }
+    ],
+    optSvgs: [ svgQ89(7, true), svgQ89(7, false), svgQ89(8, false), svgQ89(6, false) ],
+    opts:["Heptagon (7 sides) — Shaded","Heptagon (7 sides) — Unshaded","Octagon (8 sides) — Unshaded","Hexagon (6 sides) — Unshaded"],
+    ans:1,
+    rule:"+1 Side Addition per Step + Alternating Shading",
+    bullets:["Number of sides increases by +1: Triangle (3) → Square (4) → Pentagon (5) → Hexagon (6) → Heptagon (7).","Shading alternates: Unshaded → Shaded → Unshaded → Shaded → Unshaded (Option B)."],
+    src:"Non-Verbal Reasoning • Figure Series"
+  },
+  {
+    id:90, sec:"E", secName:"Section E: Logical Reasoning",
+    en:"[Figure Series] Study the 2×2 grid sequence (Fig 1 to Fig 4) showing clockwise quadrant movement and alternating symbols, and select the 5th figure (?):",
+    or:"2×2 ଗ୍ରୀଡ୍ ମଧ୍ୟରେ ବିନ୍ଦୁ (•) ଓ କ୍ରସ୍ (×) ର ଘୂର୍ଣ୍ଣନ ଏବଂ ସଂଖ୍ୟା ବୃଦ୍ଧିକୁ ଲକ୍ଷ୍ୟ କରି 5ମ ଚିତ୍ର (?) ବାଛନ୍ତୁ:",
+    figStrip: [
+      { label:"Fig 1", svg: svgQ90(0, "dot", 1) },
+      { label:"Fig 2", svg: svgQ90(1, "cross", 2) },
+      { label:"Fig 3", svg: svgQ90(2, "dot", 3) },
+      { label:"Fig 4", svg: svgQ90(3, "cross", 4) },
+      { label:"Fig 5 (?)", svg: `<svg width="78" height="78" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="3" stroke-dasharray="6 4"/><text x="50" y="62" text-anchor="middle" font-size="36" font-weight="900" fill="#b45309">?</text></svg>` }
+    ],
+    optSvgs: [ svgQ90(0, "cross", 5), svgQ90(0, "dot", 5), svgQ90(2, "dot", 5), svgQ90(1, "dot", 4) ],
+    opts:["5 Crosses in Top-Left quadrant","5 Dots in Top-Left quadrant","5 Dots in Bottom-Right quadrant","4 Dots in Top-Right quadrant"],
+    ans:1,
+    rule:"Clockwise Quadrant Shift + (+1) Symbol Count + Dot/Cross Alternation",
+    bullets:["Quadrant moves clockwise: TL → TR → BR → BL → TL.","Count increases 1 → 2 → 3 → 4 → 5, and symbol alternates Dot → Cross → Dot → Cross → Dot (5 Dots in TL = Option B)."],
+    src:"Non-Verbal Reasoning • Figure Series"
+  },
+
+  // SECTION F: BASIC COMPUTER LITERACY (91 - 100)
+  { id:91, sec:"F", secName:"Section F: Computer Literacy", en:"Which component is known as the 'Brain of the Computer'?", or:"କମ୍ପ୍ୟୁଟରର ମସ୍ତିଷ୍କ (Brain of the Computer) କାହାକୁ କୁହାଯାଏ?", opts:["RAM","Hard Disk","CPU","Monitor"], ans:2, rule:"Computer Hardware Fundamentals", bullets:["CPU (Central Processing Unit) executes all arithmetic, logical, and control operations."], src:"Computer Literacy • Fundamentals" },
+  { id:92, sec:"F", secName:"Section F: Computer Literacy", en:"Which of the following is a volatile memory that loses its data when power is turned off?", or:"ବିଦ୍ୟୁତ୍ ସରବରାହ ବନ୍ଦ ହେଲେ ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁ ମେମୋରୀରୁ ତଥ୍ୟ ନଷ୍ଟ ହୋଇଯାଏ?", opts:["ROM","RAM","Hard Disk","Pen Drive"], ans:1, rule:"Primary Memory Types", bullets:["RAM (Random Access Memory) is volatile; ROM and secondary storage devices are non-volatile."], src:"Computer Literacy • Memory" },
+  { id:93, sec:"F", secName:"Section F: Computer Literacy", en:"In MS Word, which shortcut key is used to undo the last action?", or:"MS Word ରେ ଶେଷ କାର୍ଯ୍ୟକୁ ପୂର୍ବ ଅବସ୍ଥାକୁ ଫେରାଇ ଆଣିବା (Undo) ପାଇଁ କେଉଁ ସର୍ଟକଟ୍ କି ବ୍ୟବହୃତ ହୁଏ?", opts:["Ctrl + Y","Ctrl + Z","Ctrl + U","Ctrl + X"], ans:1, rule:"MS Office Keyboard Shortcuts", bullets:["Ctrl + Z = Undo; Ctrl + Y = Redo; Ctrl + U = Underline; Ctrl + X = Cut."], src:"Computer Literacy • MS Word" },
+  { id:94, sec:"F", secName:"Section F: Computer Literacy", en:"In MS Excel, every formula must begin with which symbol?", or:"MS Excel ରେ ପ୍ରତ୍ୟେକ ଫର୍ମୁଲା କେଉଁ ଚିହ୍ନରୁ ଆରମ୍ଭ ହୋଇଥାଏ?", opts:["#","@","=","&"], ans:2, rule:"MS Excel Formula Syntax", bullets:["All Excel formulas and functions must start with an equal sign (=), e.g., =SUM(A1:A5)."], src:"Computer Literacy • MS Excel" },
+  { id:95, sec:"F", secName:"Section F: Computer Literacy", en:"What does 'HTTP' stand for in web browsing?", or:"ୱେବ୍ ବ୍ରାଉଜିଂରେ 'HTTP' ର ପୂର୍ଣ୍ଣ ରୂପ କ’ଣ?", opts:["Hyper Text Transfer Protocol","High Transfer Text Protocol","Hyper Terminal Transfer Program","Hyper Text Transmission Process"], ans:0, rule:"Internet & Networking Protocols", bullets:["HTTP stands for Hyper Text Transfer Protocol (HTTPS adds SSL/TLS encryption)."], src:"Computer Literacy • Internet" },
+  { id:96, sec:"F", secName:"Section F: Computer Literacy", en:"Which of the following is an example of an Output Device?", or:"ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ଏକ ଆଉଟପୁଟ୍ ଡିଭାଇସ୍ (Output Device) ଅଟେ?", opts:["Scanner","Keyboard","Plotter","Microphone"], ans:2, rule:"Input vs. Output Peripherals", bullets:["Plotter is an output device used for printing large vector graphics/maps; Scanner, Keyboard, and Microphone are input devices."], src:"Computer Literacy • I/O Devices" },
+  { id:97, sec:"F", secName:"Section F: Computer Literacy", en:"How many bits make 1 Byte?", or:"କେତୋଟି ବିଟ୍ (Bits) ମିଶି 1 ବାଇଟ୍ (Byte) ହୁଏ?", opts:["4 bits","8 bits","16 bits","32 bits"], ans:1, rule:"Computer Memory Units", bullets:["4 bits = 1 Nibble; 8 bits = 1 Byte; 1024 Bytes = 1 Kilobyte (KB)."], src:"Computer Literacy • Data Units" },
+  { id:98, sec:"F", secName:"Section F: Computer Literacy", en:"Which function key is used to start a Slide Show from the beginning in MS PowerPoint?", or:"MS PowerPoint ରେ ପ୍ରଥମରୁ ସ୍ଲାଇଡ୍ ସୋ (Slide Show) ଆରମ୍ଭ କରିବା ପାଇଁ କେଉଁ ଫଙ୍କସନ୍ କି ବ୍ୟବହୃତ ହୁଏ?", opts:["F2","F5","F7","F12"], ans:1, rule:"MS PowerPoint Function Keys", bullets:["F5 starts Slide Show from Slide 1; Shift + F5 starts from the current slide; F7 runs Spell Check."], src:"Computer Literacy • MS PowerPoint" },
+  { id:99, sec:"F", secName:"Section F: Computer Literacy", en:"What is the full form of 'PDF'?", or:"'PDF' ର ପୂର୍ଣ୍ଣ ରୂପ କ’ଣ?", opts:["Printed Document Format","Portable Document Format","Public Data File","Personal Digital Format"], ans:1, rule:"Standard File Formats", bullets:["PDF stands for Portable Document Format (developed by Adobe)."], src:"Computer Literacy • File Formats" },
+  { id:100, sec:"F", secName:"Section F: Computer Literacy", en:"Fraudulent attempts to obtain sensitive information such as passwords or OTPs by disguising as a trustworthy entity is called:", or:"ବିଶ୍ୱସ୍ତ ସଂସ୍ଥା ଭାବେ ପରିଚୟ ଦେଇ ପାସୱାର୍ଡ ବା OTP ଭଳି ସମ୍ବେଦନଶୀଳ ତଥ୍ୟ ଚୋରି କରିବାର ପ୍ରୟାସକୁ କ’ଣ କୁହାଯାଏ?", opts:["Phishing","Debugging","Formatting","Buffering"], ans:0, rule:"Cyber Security & Online Threats", bullets:["Phishing uses fake emails, SMS, or websites to trick users into revealing passwords, PINs, or OTPs."], src:"Computer Literacy • Cyber Security" }
+];
+
+/* ==================== APPLICATION STATE ==================== */
+const STATE = {
+  studentName: "",
+  studentMobile: "",
+  mode: "exam",          // "exam" | "practice"
+  themeIdx: 0,           // 0: light, 1: sepia, 2: dark
+  fontIdx: 1,            // 0: 0.92, 1: 1.0, 2: 1.12
+  filterSec: "ALL",
+  activeIndices: [],     // indices into QUESTIONS
+  curPos: 0,             // pointer into activeIndices
+  answers: {},           // qId -> optionIndex (0..3)
+  visited: {},           // qId -> true
+  marked: {},            // qId -> true
+  submitted: false,
+  expVisible: true,
+  secondsLeft: 7200,     // 120 mins for Exam Mode
+  elapsedSeconds: 0,     // stopwatch for Practice Mode
+  timerHandle: null
+};
+
+const THEMES = ["light", "sepia", "dark"];
+const THEME_NAMES = ["Theme: Light", "Theme: Sepia", "Theme: Dark"];
+const FONTS = [0.92, 1.0, 1.12];
+
+/* ==================== LOGIN GATE HANDLER ==================== */
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const nameVal = document.getElementById("stuName").value.trim();
+  const mobVal = document.getElementById("stuMobile").value.trim().replace(/\D/g, "");
+  const errBox = document.getElementById("loginError");
+
+  if (nameVal.length < 3) {
+    errBox.textContent = "Please enter your valid full name (minimum 3 characters).";
+    errBox.classList.remove("hidden");
+    return;
+  }
+  if (!/^[6-9]\d{9}$/.test(mobVal)) {
+    errBox.textContent = "Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.";
+    errBox.classList.remove("hidden");
+    return;
+  }
+  errBox.classList.add("hidden");
+  STATE.studentName = nameVal;
+  STATE.studentMobile = mobVal;
+
+  document.getElementById("candidateHeaderInfo").textContent = `Candidate: ${STATE.studentName} | Mob: ${STATE.studentMobile}`;
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("examApp").classList.remove("hidden");
+
+  if (STATE.mode === "exam") {
+    const pBtn = document.getElementById("modePracticeBtn");
+    pBtn.title = "Locked during Exam Mode";
+    pBtn.style.opacity = "0.55";
+  }
+  rebuildActiveIndices("ALL");
+  startTimer();
+  renderQuestion();
+});
+
+/* ==================== FILTER & NAVIGATION ==================== */
+function rebuildActiveIndices(sec, customList = null) {
+  if (customList) {
+    STATE.activeIndices = customList;
+  } else if (sec === "ALL") {
+    STATE.activeIndices = QUESTIONS.map((_, i) => i);
+  } else {
+    STATE.activeIndices = QUESTIONS.map((q, i) => q.sec === sec ? i : -1).filter(i => i !== -1);
+  }
+  STATE.curPos = 0;
+  buildPalettes();
+}
+
+function getCurrentQuestion() {
+  const qIdx = STATE.activeIndices[STATE.curPos];
+  return QUESTIONS[qIdx];
+}
+
+function formatHMS(sec) {
+  const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${h}:${m}:${s}`;
+}
+
+function startTimer() {
+  if (STATE.timerHandle) clearInterval(STATE.timerHandle);
+  STATE.timerHandle = setInterval(() => {
+    if (STATE.submitted) return;
+    STATE.elapsedSeconds++;
+    if (STATE.mode === "exam") {
+      if (STATE.secondsLeft > 0) {
+        STATE.secondsLeft--;
+        document.getElementById("timerDisplay").textContent = formatHMS(STATE.secondsLeft);
+      } else {
+        finalizeTest();
+      }
+    } else {
+      document.getElementById("timerDisplay").textContent = formatHMS(STATE.elapsedSeconds);
+    }
+  }, 1000);
+}
+
+/* ==================== RENDER QUESTION ==================== */
+function renderQuestion() {
+  const q = getCurrentQuestion();
+  if (!q) return;
+  STATE.visited[q.id] = true;
+
+  document.getElementById("qNumLabel").textContent = `Question ${q.id} of 100 (${STATE.curPos + 1}/${STATE.activeIndices.length})`;
+  document.getElementById("qSecLabel").textContent = q.secName;
+
+  const refEl = document.getElementById("refContainer");
+  if (q.ref) {
+    refEl.innerHTML = `<div class="ref-box">${q.ref}</div>`;
+  } else {
+    refEl.innerHTML = "";
+  }
+
+  document.getElementById("qTextEn").textContent = `Q.${q.id} ${q.en}`;
+  document.getElementById("qTextOr").textContent = q.or || "";
+
+  const figEl = document.getElementById("figStripContainer");
+  if (q.figStrip) {
+    figEl.innerHTML = `<div class="fig-strip">${q.figStrip.map((item, idx) =>
+      `<div class="fig-box">${item.svg}<span>${item.label}</span></div>${idx < q.figStrip.length - 1 ? '<span class="fig-arrow">➔</span>' : ''}`
+    ).join("")}</div>`;
+  } else {
+    figEl.innerHTML = "";
+  }
+
+  const optContainer = document.getElementById("optionsContainer");
+  optContainer.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  const chosen = STATE.answers[q.id];
+
+  q.opts.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt-btn";
+    if (chosen === idx) btn.classList.add("selected");
+
+    if (STATE.mode === "practice" && chosen !== undefined) {
+      if (idx === q.ans) btn.classList.add("correct");
+      else if (idx === chosen && chosen !== q.ans) btn.classList.add("wrong");
+    }
+
+    const svgPart = (q.optSvgs && q.optSvgs[idx]) ? `<span class="opt-svg-wrap">${q.optSvgs[idx]}</span>` : "";
+    btn.innerHTML = `<span class="opt-key">${letters[idx]}</span>${svgPart}<span>${optText}</span>`;
+
+    if (chosen !== undefined) {
+      btn.disabled = true;
+      btn.style.cursor = "not-allowed";
+      if (idx !== chosen && !(STATE.mode === "practice" && idx === q.ans)) {
+        btn.style.opacity = "0.68";
+      }
+    } else {
+      btn.addEventListener("click", () => handleSelectOption(idx));
+    }
+    optContainer.appendChild(btn);
+  });
+
+  // Practice Explanation Box
+  const expWrap = document.getElementById("practiceExpWrap");
+  const expBox = document.getElementById("practiceExpBox");
+  if (STATE.mode === "practice" && chosen !== undefined) {
+    expWrap.classList.remove("hidden");
+    expBox.classList.toggle("hidden", !STATE.expVisible);
+    document.getElementById("toggleExpBtn").textContent = STATE.expVisible ? "Hide Explanation" : "Show Explanation";
+    expBox.innerHTML = buildExplanationHTML(q, letters);
+  } else {
+    expWrap.classList.add("hidden");
+  }
+
+  // Update Next button label on last question
+  const nextBtn = document.getElementById("saveNextBtn");
+  nextBtn.innerHTML = (STATE.curPos === STATE.activeIndices.length - 1) ? "Save &amp; Finish ✓" : "Save &amp; Next &raquo;";
+
+  updatePaletteStates();
+}
+
+function buildExplanationHTML(q, letters) {
+  return `
+    <h5>1. Correct Answer &amp; Core Rule</h5>
+    <p><strong>Option (${letters[q.ans]}) — ${q.opts[q.ans]}</strong>: ${q.rule}</p>
+    <h5 style="margin-top:8px;">2. Step-by-Step Breakdown</h5>
+    <ul>${q.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+    <div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--border);font-size:0.78rem;color:var(--text-muted);font-weight:700;">
+      📖 Topic Reference: ${q.src}
+    </div>
+  `;
+}
+
+function handleSelectOption(idx) {
+  const q = getCurrentQuestion();
+  if (STATE.answers[q.id] !== undefined) {
+    return; // Strict single-click lock: cannot switch to another option once selected
+  }
+  STATE.answers[q.id] = idx;
+  renderQuestion();
+
+  const autoNext = document.getElementById("autoNextChk").checked;
+  if (autoNext && STATE.curPos < STATE.activeIndices.length - 1) {
+    setTimeout(() => {
+      STATE.curPos++;
+      renderQuestion();
+    }, 360);
+  }
+}
+
+/* ==================== PALETTE BUILDER ==================== */
+function buildPalettes() {
+  ["desktopPaletteGrid", "mobilePaletteGrid"].forEach(gridId => {
+    const grid = document.getElementById(gridId);
+    grid.innerHTML = "";
+    STATE.activeIndices.forEach((qIdx, pos) => {
+      const q = QUESTIONS[qIdx];
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pal-num";
+      b.textContent = q.id;
+      b.dataset.pos = pos;
+      b.dataset.qid = q.id;
+      b.addEventListener("click", () => {
+        STATE.curPos = pos;
+        document.getElementById("mobilePalModal").classList.add("hidden");
+        renderQuestion();
+      });
+      grid.appendChild(b);
+    });
+  });
+  updatePaletteStates();
+}
+
+function updatePaletteStates() {
+  const curQ = getCurrentQuestion();
+  document.querySelectorAll(".pal-num").forEach(btn => {
+    const qid = Number(btn.dataset.qid);
+    btn.className = "pal-num";
+    if (curQ && qid === curQ.id) btn.classList.add("current");
+
+    const hasAns = STATE.answers[qid] !== undefined;
+    const isMarked = !!STATE.marked[qid];
+    const isVis = !!STATE.visited[qid];
+
+    if (hasAns && isMarked) btn.classList.add("ans-marked");
+    else if (hasAns) btn.classList.add("answered");
+    else if (isMarked) btn.classList.add("marked");
+    else if (isVis) btn.classList.add("visited");
+  });
+}
+
+/* ==================== BOTTOM DOCK & HEADER CONTROLS ==================== */
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (STATE.curPos > 0) { STATE.curPos--; renderQuestion(); }
+});
+
+document.getElementById("saveNextBtn").addEventListener("click", () => {
+  if (STATE.curPos < STATE.activeIndices.length - 1) {
+    STATE.curPos++;
+    renderQuestion();
+  } else {
+    openSubmitSummary();
+  }
+});
+
+document.getElementById("markNextBtn").addEventListener("click", () => {
+  const q = getCurrentQuestion();
+  STATE.marked[q.id] = true;
+  if (STATE.curPos < STATE.activeIndices.length - 1) {
+    STATE.curPos++;
+  }
+  renderQuestion();
+});
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+  const q = getCurrentQuestion();
+  if (STATE.answers[q.id] !== undefined) {
+    showNotice("Strict Exam Rule: Once an option is selected, it is locked and cannot be cleared or changed.");
+    return;
+  }
+  delete STATE.marked[q.id];
+  renderQuestion();
+});
+
+document.getElementById("togglePanelBtn").addEventListener("click", function() {
+  const panel = document.getElementById("controlsPanel");
+  const hidden = panel.classList.toggle("hidden");
+  this.textContent = hidden ? "▼ Show Panel" : "▲ Hide Panel";
+});
+
+document.getElementById("toggleExpBtn").addEventListener("click", () => {
+  STATE.expVisible = !STATE.expVisible;
+  renderQuestion();
+});
+
+document.getElementById("modeExamBtn").addEventListener("click", function() {
+  STATE.mode = "exam";
+  this.classList.add("active");
+  document.getElementById("modePracticeBtn").classList.remove("active");
+  document.getElementById("timerDisplay").textContent = formatHMS(STATE.secondsLeft);
+  renderQuestion();
+});
+
+document.getElementById("modePracticeBtn").addEventListener("click", function() {
+  if (STATE.mode === "exam" && !STATE.submitted) {
+    showNotice("Strict Exam Rule: You cannot switch to Practice Mode during an active Exam Mode session.");
+    return;
+  }
+  STATE.mode = "practice";
+  this.classList.add("active");
+  document.getElementById("modeExamBtn").classList.remove("active");
+  document.getElementById("timerDisplay").textContent = formatHMS(STATE.elapsedSeconds);
+  renderQuestion();
+});
+
+document.getElementById("themeBtn").addEventListener("click", function() {
+  STATE.themeIdx = (STATE.themeIdx + 1) % THEMES.length;
+  document.documentElement.setAttribute("data-theme", THEMES[STATE.themeIdx]);
+  this.textContent = THEME_NAMES[STATE.themeIdx];
+});
+
+document.getElementById("fontBtn").addEventListener("click", () => {
+  STATE.fontIdx = (STATE.fontIdx + 1) % FONTS.length;
+  document.documentElement.style.setProperty("--font-scale", FONTS[STATE.fontIdx]);
+});
+
+document.getElementById("sectionFilter").addEventListener("change", function() {
+  STATE.filterSec = this.value;
+  rebuildActiveIndices(this.value);
+  renderQuestion();
+});
+
+document.getElementById("mobilePalBtn").addEventListener("click", () => {
+  document.getElementById("mobilePalModal").classList.remove("hidden");
+});
+document.getElementById("closeMobilePalBtn").addEventListener("click", () => {
+  document.getElementById("mobilePalModal").classList.add("hidden");
+});
+
+/* ==================== SUBMISSION & SCORECARD ==================== */
+function openSubmitSummary() {
+  let ans = 0, unans = 0, mk = 0;
+  STATE.activeIndices.forEach(idx => {
+    const qid = QUESTIONS[idx].id;
+    if (STATE.answers[qid] !== undefined) ans++;
+    else unans++;
+    if (STATE.marked[qid]) mk++;
+  });
+  document.getElementById("submitCandidateLine").textContent = `Candidate: ${STATE.studentName} (${STATE.studentMobile})`;
+  document.getElementById("sumTotal").textContent = STATE.activeIndices.length;
+  document.getElementById("sumAns").textContent = ans;
+  document.getElementById("sumUnans").textContent = unans;
+  document.getElementById("sumMarked").textContent = mk;
+  document.getElementById("submitModal").classList.remove("hidden");
+}
+
+document.getElementById("openSubmitBtn").addEventListener("click", openSubmitSummary);
+document.getElementById("cancelSubmitBtn").addEventListener("click", () => {
+  document.getElementById("submitModal").classList.add("hidden");
+});
+document.getElementById("confirmSubmitBtn").addEventListener("click", finalizeTest);
+
+function finalizeTest() {
+  STATE.submitted = true;
+  document.getElementById("submitModal").classList.add("hidden");
+  document.getElementById("examApp").classList.add("hidden");
+  document.getElementById("scorecardScreen").classList.remove("hidden");
+
+  let correct = 0, wrong = 0, skip = 0;
+  const secStats = {
+    A: { name:"Sec A: Arithmetic & DI", total:0, c:0, w:0, s:0 },
+    B: { name:"Sec B: General Knowledge", total:0, c:0, w:0, s:0 },
+    C: { name:"Sec C: General English", total:0, c:0, w:0, s:0 },
+    D: { name:"Sec D: Odia Language", total:0, c:0, w:0, s:0 },
+    E: { name:"Sec E: Logical Reasoning", total:0, c:0, w:0, s:0 },
+    F: { name:"Sec F: Computer Literacy", total:0, c:0, w:0, s:0 }
+  };
+
+  QUESTIONS.forEach(q => {
+    secStats[q.sec].total++;
+    const u = STATE.answers[q.id];
+    if (u === undefined) { skip++; secStats[q.sec].s++; }
+    else if (u === q.ans) { correct++; secStats[q.sec].c++; }
+    else { wrong++; secStats[q.sec].w++; }
+  });
+
+  const net = (correct * 1.0) - (wrong * 0.25);
+  const attempted = correct + wrong;
+  const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+
+  document.getElementById("resultCandidateMeta").textContent =
+    `Candidate: ${STATE.studentName} | Mobile: ${STATE.studentMobile} | Date: ${new Date().toLocaleDateString("en-IN")}`;
+  document.getElementById("kpiScore").textContent = `${net.toFixed(2)} / 100`;
+  document.getElementById("kpiAcc").textContent = `${acc}%`;
+  document.getElementById("kpiCorrect").textContent = correct;
+  document.getElementById("kpiWrong").textContent = wrong;
+  document.getElementById("kpiSkip").textContent = skip;
+  document.getElementById("kpiTime").textContent = formatHMS(STATE.elapsedSeconds);
+
+  const tbody = document.querySelector("#secBreakdownTable tbody");
+  tbody.innerHTML = Object.values(secStats).map(st => {
+    const sNet = (st.c * 1.0) - (st.w * 0.25);
+    return `<tr>
+      <td style="text-align:left;font-weight:700;">${st.name}</td>
+      <td>${st.total}</td>
+      <td style="color:var(--success);font-weight:700;">${st.c}</td>
+      <td style="color:var(--danger);font-weight:700;">${st.w}</td>
+      <td>${st.s}</td>
+      <td><strong>${sNet.toFixed(2)}</strong></td>
+    </tr>`;
+  }).join("");
+
+  renderReviewList("ALL");
+}
+
+function renderReviewList(filter) {
+  const letters = ["A", "B", "C", "D"];
+  const list = document.getElementById("reviewList");
+  const filtered = QUESTIONS.filter(q => {
+    const u = STATE.answers[q.id];
+    if (filter === "WRONG") return u !== undefined && u !== q.ans;
+    if (filter === "SKIP") return u === undefined;
+    if (filter === "CORRECT") return u === q.ans;
+    return true;
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="rev-card">No questions match this filter.</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(q => {
+    const u = STATE.answers[q.id];
+    const statusBadge = u === undefined
+      ? `<span style="color:var(--text-muted);font-weight:700;">Unattempted</span>`
+      : (u === q.ans
+        ? `<span style="color:var(--success);font-weight:700;">✓ Correct (+1.00)</span>`
+        : `<span style="color:var(--danger);font-weight:700;">✕ Wrong (-0.25)</span>`);
+
+    const strip = q.figStrip
+      ? `<div class="fig-strip">${q.figStrip.map(f => `<div class="fig-box">${f.svg}<span>${f.label}</span></div>`).join("")}</div>`
+      : "";
+
+    return `<div class="rev-card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <strong>Q.${q.id} • ${q.secName}</strong>
+        ${statusBadge}
+      </div>
+      <p style="font-weight:700;margin-bottom:4px;">${q.en}</p>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:8px;">${q.or || ""}</p>
+      ${strip}
+      <p style="font-size:0.88rem;margin-bottom:8px;">
+        Your Answer: <strong>${u !== undefined ? `(${letters[u]}) ${q.opts[u]}` : "Not Attempted"}</strong> &nbsp;|&nbsp;
+        Correct Answer: <strong style="color:var(--success);">(${letters[q.ans]}) ${q.opts[q.ans]}</strong>
+      </p>
+      <div class="exp-box">${buildExplanationHTML(q, letters)}</div>
+    </div>`;
+  }).join("");
+}
+
+document.querySelectorAll(".rev-filter").forEach(btn => {
+  btn.addEventListener("click", function() {
+    document.querySelectorAll(".rev-filter").forEach(b => b.classList.remove("active"));
+    this.classList.add("active");
+    renderReviewList(this.dataset.f);
+  });
+});
+
+/* ==================== WRONG-ANSWER MASTERY LOOP & RESET ==================== */
+document.getElementById("reattemptWrongBtn").addEventListener("click", () => {
+  const wrongOrSkip = QUESTIONS
+    .map((q, idx) => (STATE.answers[q.id] === undefined || STATE.answers[q.id] !== q.ans) ? idx : -1)
+    .filter(idx => idx !== -1);
+
+  if (!wrongOrSkip.length) {
+    showNotice("Congratulations! You have answered all 100 questions correctly!", true);
+    return;
+  }
+  wrongOrSkip.forEach(idx => {
+    const qid = QUESTIONS[idx].id;
+    delete STATE.answers[qid];
+    delete STATE.marked[qid];
+    delete STATE.visited[qid];
+  });
+  STATE.submitted = false;
+  STATE.mode = "practice";
+  const pBtn = document.getElementById("modePracticeBtn");
+  pBtn.style.opacity = "1";
+  pBtn.classList.add("active");
+  document.getElementById("modeExamBtn").classList.remove("active");
+  document.getElementById("scorecardScreen").classList.add("hidden");
+  document.getElementById("examApp").classList.remove("hidden");
+  rebuildActiveIndices("ALL", wrongOrSkip);
+  renderQuestion();
+});
+
+document.getElementById("fullResetBtn").addEventListener("click", () => {
+  STATE.answers = {};
+  STATE.marked = {};
+  STATE.visited = {};
+  STATE.submitted = false;
+  STATE.mode = "exam";
+  STATE.secondsLeft = 7200;
+  STATE.elapsedSeconds = 0;
+  const pBtn = document.getElementById("modePracticeBtn");
+  pBtn.style.opacity = "0.55";
+  pBtn.classList.remove("active");
+  document.getElementById("modeExamBtn").classList.add("active");
+  document.getElementById("scorecardScreen").classList.add("hidden");
+  document.getElementById("examApp").classList.remove("hidden");
+  rebuildActiveIndices("ALL");
+  renderQuestion();
+});
+</script>
+</body>
+</html>
